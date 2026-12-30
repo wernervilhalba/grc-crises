@@ -1,7 +1,7 @@
 /**
  * Bootstrap da v2 do Observatório CTI & GRC.
  * Gerencia tema salvo em localStorage, roteamento validado por allowlist,
- * verificação SHA-256 da cadeia de auditoria e montagem do Simulador de Crise.
+ * verificação SHA-256 da cadeia de auditoria e montagem das Abas 1, 2, 3 e Drawers.
  * Atualiza DOM exclusivamente por createElement / textContent / setAttribute / hidden.
  */
 
@@ -10,6 +10,10 @@ import { getItem, setItem } from './core/storage.js';
 import { verificarCadeiaAudit } from './core/crypto.js';
 import { DATA_BASE_NORMATIVA } from './domain/lgpd-engine.js';
 import { montarSimulador } from './ui/warroom.js';
+import { montarTabletop } from './ui/tabletop.js';
+import { montarAcervo } from './ui/acervo.js';
+import { criarDrawersController } from './ui/drawers.js';
+import { criarModalDAG } from './ui/node-graph.js';
 
 const THEME_STORAGE_KEY = 'grc_crises_theme';
 
@@ -76,9 +80,6 @@ function obterUltimaDataFormatada(casos, auditLog) {
 function atualizarCabecalhoERodape({ resultado, ultimaData }) {
   const headerPill = document.getElementById('header-last-update');
   const footerAudit = document.getElementById('footer-audit-status');
-  const auditEl = document.getElementById('metric-audit');
-  const auditTextEl = document.getElementById('audit-status-text');
-  const auditBadgeEl = document.getElementById('audit-badge');
 
   if (headerPill) {
     headerPill.textContent = ultimaData ? `Última Atualização: ${ultimaData} ✓` : `Base: ${DATA_BASE_NORMATIVA}`;
@@ -92,69 +93,56 @@ function atualizarCabecalhoERodape({ resultado, ultimaData }) {
       ? `${statusTexto} • Última atualização: ${ultimaData}`
       : statusTexto;
   }
-
-  if (auditEl) {
-    auditEl.textContent = resultado.valida ? `${resultado.totalBlocos} blocos` : 'Falha';
-  }
-  if (auditTextEl) {
-    auditTextEl.textContent = resultado.valida
-      ? 'Integridade SHA-256 confirmada entre casos.json e audit_log.json.'
-      : `Divergências detectadas: ${resultado.erros.length}.`;
-  }
-  if (auditBadgeEl) {
-    auditBadgeEl.textContent = resultado.valida ? 'Íntegro' : 'Adulterado';
-    auditBadgeEl.className = resultado.valida
-      ? 'badge-criticidade badge-criticidade--baixa'
-      : 'badge-criticidade badge-criticidade--critica';
-  }
 }
 
-async function carregarDadosEMontar(store) {
-  const casosEl = document.getElementById('metric-casos');
-  const cenariosEl = document.getElementById('metric-cenarios');
+async function carregarDadosEMontar(store, drawersCtrl) {
   const simuladorRoot = document.getElementById('simulador-root');
+  const tabletopRoot = document.getElementById('tabletop-root');
+  const acervoRoot = document.getElementById('acervo-root');
   const printSheet = document.getElementById('print-ata-sheet');
   const footerAudit = document.getElementById('footer-audit-status');
-  const auditTextEl = document.getElementById('audit-status-text');
 
   try {
-    const [casosResp, cenariosResp, auditResp] = await Promise.all([
+    const [casosResp, cenariosResp, auditResp, mapaResp] = await Promise.all([
       fetch('./data/casos.json'),
       fetch('./data/warroom_cenarios.json'),
       fetch('./data/audit_log.json'),
+      fetch('./data/mapa_paises.json'),
     ]);
 
     const casos = casosResp.ok ? await casosResp.json() : [];
     const cenarios = cenariosResp.ok ? await cenariosResp.json() : [];
     const auditLog = auditResp.ok ? await auditResp.json() : null;
+    const mapaDados = mapaResp.ok ? await mapaResp.json() : null;
 
-    if (casosEl) {
-      casosEl.textContent = String(Array.isArray(casos) ? casos.length : 0);
-    }
-    if (cenariosEl) {
-      cenariosEl.textContent = String(Array.isArray(cenarios) ? cenarios.length : 0);
-    }
+    const casosArr = Array.isArray(casos) ? casos : [];
+    const cenariosArr = Array.isArray(cenarios) ? cenarios : [];
 
-    const validCasoIds = new Set(Array.isArray(casos) ? casos.map((c) => c.id) : []);
-    const validCenarioIds = new Set(Array.isArray(cenarios) ? cenarios.map((c) => c.id) : []);
+    const validCasoIds = new Set(casosArr.map((c) => c.id));
+    const validCenarioIds = new Set(cenariosArr.map((c) => c.id));
     const validIds = new Set([...validCasoIds, ...validCenarioIds]);
 
     store.setAllowlists({ validCasoIds, validCenarioIds, validIds });
     store.syncFromLocation();
 
     const resultado = auditLog
-      ? await verificarCadeiaAudit(auditLog, casos)
+      ? await verificarCadeiaAudit(auditLog, casosArr)
       : { valida: false, totalBlocos: 0, erros: ['audit_log.json indisponível.'] };
-    const ultimaData = obterUltimaDataFormatada(casos, auditLog);
+    const ultimaData = obterUltimaDataFormatada(casosArr, auditLog);
 
+    if (drawersCtrl) {
+      drawersCtrl.atualizarAuditoria(resultado, auditLog);
+    }
     atualizarCabecalhoERodape({ resultado, ultimaData });
+
+    const modalDAG = criarModalDAG();
 
     const simuladorCtrl = montarSimulador({
       root: simuladorRoot,
       printContainer: printSheet,
       store,
-      casos: Array.isArray(casos) ? casos : [],
-      cenarios: Array.isArray(cenarios) ? cenarios : [],
+      casos: casosArr,
+      cenarios: cenariosArr,
       auditoria: {
         valida: resultado.valida,
         totalBlocos: resultado.totalBlocos,
@@ -162,13 +150,24 @@ async function carregarDadosEMontar(store) {
       },
     });
 
+    montarTabletop({
+      root: tabletopRoot,
+      store,
+      cenarios: cenariosArr,
+    });
+
+    montarAcervo({
+      root: acervoRoot,
+      store,
+      casos: casosArr,
+      mapaDados,
+      modalDAG,
+    });
+
     return simuladorCtrl;
   } catch {
     if (footerAudit) {
       footerAudit.textContent = 'Auditoria SHA-256 • Sirva via HTTP local para carregar a base.';
-    }
-    if (auditTextEl) {
-      auditTextEl.textContent = 'Sirva via HTTP local ou Cloudflare Pages para validar JSONs.';
     }
     if (simuladorRoot) {
       simuladorRoot.replaceChildren();
@@ -184,26 +183,6 @@ async function carregarDadosEMontar(store) {
   }
 }
 
-function inicializarDrawersPlaceholder() {
-  const notice = document.getElementById('drawer-notice');
-  const botoes = Array.from(document.querySelectorAll('[data-drawer]'));
-  const nomes = {
-    glossario: 'Glossário Integrado',
-    metodologia: 'Metodologia GRC',
-    prd: 'Documentação PRD',
-  };
-
-  for (const btn of botoes) {
-    btn.addEventListener('click', () => {
-      const drawer = btn.getAttribute('data-drawer');
-      window.dispatchEvent(new CustomEvent('grc:open-drawer', { detail: { drawer } }));
-      if (notice && nomes[drawer]) {
-        notice.textContent = `${nomes[drawer]} disponível no painel lateral da Etapa 3.`;
-      }
-    });
-  }
-}
-
 function inicializar() {
   const toggleButton = document.getElementById('theme-toggle');
   const toggleLabel = document.getElementById('theme-toggle-label');
@@ -212,6 +191,7 @@ function inicializar() {
 
   const temaInicial = resolverTemaInicial();
   const store = createStore({ theme: temaInicial });
+  const drawersCtrl = criarDrawersController();
   let simuladorCtrl = null;
 
   aplicarTema(temaInicial, toggleButton, toggleLabel);
@@ -272,9 +252,7 @@ function inicializar() {
     store.syncFromLocation();
   });
 
-  inicializarDrawersPlaceholder();
-
-  void carregarDadosEMontar(store).then((ctrl) => {
+  void carregarDadosEMontar(store, drawersCtrl).then((ctrl) => {
     simuladorCtrl = ctrl;
   });
 }

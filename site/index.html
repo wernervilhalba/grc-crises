@@ -115,29 +115,13 @@
           <header class="panel-header">
             <h2 class="panel-title">2. Desafio Tabletop</h2>
             <p class="panel-description">
-              Motor de pontuação (0–100), faixas qualitativas e pistas GRC dinâmicas prontos para os
-              exercícios de mesa da Etapa 3.
+              Aloque as ações corretas nas etapas de resposta (1. Detecção a 5A/5B), evite distratores
+              e valide o enquadramento LGPD/ANPD (Res. CD/ANPD nº 15/2024).
             </p>
           </header>
-          <div id="tabletop-root" class="grid-cards">
+          <div id="tabletop-root" class="tabletop-shell">
             <article class="card">
-              <h3 class="card-title">Cenários Auditados</h3>
-              <p class="metric-value" id="metric-cenarios">—</p>
-              <p class="card-body">Ransomware, Zero-Day VPN e Phishing em larga escala com data-base Dezembro/2026.</p>
-              <div class="badge-group">
-                <span class="badge-framework badge-framework--mitre">T1486</span>
-                <span class="badge-framework badge-framework--nist">RS.MI</span>
-                <span class="badge-criticidade badge-criticidade--alta">Tabletop</span>
-              </div>
-            </article>
-            <article class="card">
-              <h3 class="card-title">Faixas de Prontidão</h3>
-              <p class="metric-value">&ge;80 / 50–79 / &lt;50</p>
-              <p class="card-body">Feedback pedagógico com até 3 pistas GRC sem revelar o texto literal dos cards.</p>
-              <div class="badge-group">
-                <span class="badge-framework badge-framework--cobit">DSS04</span>
-                <span class="badge-framework badge-framework--nist">RC.RP</span>
-              </div>
+              <p class="card-body">Carregando cenários Tabletop...</p>
             </article>
           </div>
         </section>
@@ -153,29 +137,13 @@
           <header class="panel-header">
             <h2 class="panel-title">3. Acervo &amp; Correlação</h2>
             <p class="panel-description">
-              Base de casos auditada e cadeia SHA-256 verificável via Web Crypto API, correlacionando
-              MITRE ATT&amp;CK, NIST CSF 2.0, COBIT 2019 e LGPD/ANPD.
+              Explore os incidentes auditados por país, criticidade e framework (MITRE ATT&amp;CK,
+              NIST CSF 2.0, COBIT 2019 e LGPD/ANPD).
             </p>
           </header>
-          <div id="acervo-root" class="grid-cards">
+          <div id="acervo-root" class="acervo-shell">
             <article class="card">
-              <h3 class="card-title">Casos Correlacionados</h3>
-              <p class="metric-value" id="metric-casos">—</p>
-              <p class="card-body">Registros com cobertura mínima de MITRE, NIST e COBIT.</p>
-              <div class="badge-group">
-                <span class="badge-framework badge-framework--mitre">MITRE</span>
-                <span class="badge-framework badge-framework--nist">NIST CSF 2.0</span>
-                <span class="badge-framework badge-framework--cobit">COBIT 2019</span>
-                <span class="badge-framework badge-framework--lgpd">LGPD</span>
-              </div>
-            </article>
-            <article class="card">
-              <h3 class="card-title">Cadeia de Auditoria SHA-256</h3>
-              <p class="metric-value" id="metric-audit">—</p>
-              <p class="card-body" id="audit-status-text">Verificação pronta para execução local no navegador.</p>
-              <div class="badge-group">
-                <span class="badge-criticidade badge-criticidade--baixa" id="audit-badge">Fundação v2</span>
-              </div>
+              <p class="card-body">Carregando acervo e mapa mundi...</p>
             </article>
           </div>
         </section>
@@ -186,11 +154,19 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <div id="footer-audit-status" class="footer-audit" aria-live="polite">
+        <button
+          id="footer-audit-status"
+          type="button"
+          class="footer-audit footer-audit-btn"
+          data-drawer="auditoria"
+          aria-live="polite"
+        >
           Auditoria SHA-256 • Verificando integridade...
-        </div>
+        </button>
 
         <nav class="footer-links" aria-label="Documentação e apoio">
+          <button type="button" class="footer-link-btn" data-drawer="auditoria">Auditoria SHA-256</button>
+          <span class="footer-sep" aria-hidden="true">&bull;</span>
           <button type="button" class="footer-link-btn" data-drawer="glossario">Glossário Integrado</button>
           <span class="footer-sep" aria-hidden="true">&bull;</span>
           <button type="button" class="footer-link-btn" data-drawer="metodologia">Metodologia GRC</button>
