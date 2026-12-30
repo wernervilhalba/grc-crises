@@ -1,4 +1,4 @@
-# Observatório CTI & GRC v2
+# Observatório CTI & GRC v2 - Criado 100 % com Antigravity
 
 Plataforma estática modular de apoio à **Decisão em Crises Cibernéticas**, enquadramento **LGPD/ANPD** (Resolução CD/ANPD nº 15/2024) e treinamento **Tabletop**, construída em **ES Modules nativos** com zero dependências de runtime, zero etapa de build e headers HTTP reais no Cloudflare Pages.
 
