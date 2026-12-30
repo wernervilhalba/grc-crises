@@ -3,6 +3,8 @@
 Plataforma estática modular de apoio à **Decisão em Crises Cibernéticas**, enquadramento **LGPD/ANPD** (Resolução CD/ANPD nº 15/2024) e treinamento **Tabletop**, construída em **ES Modules nativos** com zero dependências de runtime, zero etapa de build e headers HTTP reais no Cloudflare Pages.
 
 > **Evolução de produto:** a **v1** nasceu como um painel exploratório de inteligência de ameaças. A **v2** reorganiza a arquitetura em módulos puros testáveis, consolida a base normativa em **Dezembro/2026** e concentra a experiência nas três frentes de maior valor executivo e regulatório: Simulador de Crise, Desafio Tabletop e Acervo & Correlação.
+ 
+Site publicado: https://grc-crises.pages.dev/#simulador
 
 ## Estrutura do Repositório
 
