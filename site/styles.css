@@ -1,0 +1,515 @@
+/* ==========================================================================
+   Observatório CTI & GRC v2 — Design Tokens & Shell Styles
+   Tema claro Slate (padrão) + [data-theme="dark"] ("SOC Calmo")
+   Zero URLs externas (pilha tipográfica nativa do sistema).
+   ========================================================================== */
+
+:root {
+  /* Superfícies — Tema Claro Slate */
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f1f5f9;
+  --bg-surface-elevated: #ffffff;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Tipografia */
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-inverse: #f8fafc;
+
+  /* Marca e Acento */
+  --accent-primary: #0284c7;
+  --accent-primary-hover: #0369a1;
+  --accent-primary-soft: #e0f2fe;
+  --focus-ring: #0ea5e9;
+
+  /* Cores fixas por pilar GRC */
+  --pillar-mitre: #b91c1c;
+  --pillar-mitre-bg: #fef2f2;
+  --pillar-mitre-border: #fecaca;
+
+  --pillar-nist: #1d4ed8;
+  --pillar-nist-bg: #eff6ff;
+  --pillar-nist-border: #bfdbfe;
+
+  --pillar-cobit: #047857;
+  --pillar-cobit-bg: #ecfdf5;
+  --pillar-cobit-border: #a7f3d0;
+
+  --pillar-lgpd: #6d28d9;
+  --pillar-lgpd-bg: #f5f3ff;
+  --pillar-lgpd-border: #ddd6fe;
+
+  /* Semântica de Criticidade */
+  --crit-critica: #991b1b;
+  --crit-critica-bg: #fee2e2;
+  --crit-critica-dot: #dc2626;
+
+  --crit-alta: #9a3412;
+  --crit-alta-bg: #ffedd5;
+  --crit-alta-dot: #ea580c;
+
+  --crit-media: #854d0e;
+  --crit-media-bg: #fef9c3;
+  --crit-media-dot: #ca8a04;
+
+  --crit-baixa: #166534;
+  --crit-baixa-bg: #dcfce7;
+  --crit-baixa-dot: #16a34a;
+
+  /* Espaçamento, Raios e Sombras */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --max-width: 1200px;
+
+  /* Fontes do sistema */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+[data-theme="dark"] {
+  /* Superfícies — "SOC Calmo" */
+  --bg-page: #0b1120;
+  --bg-surface: #111827;
+  --bg-surface-muted: #1e293b;
+  --bg-surface-elevated: #172033;
+  --border-subtle: #1f2937;
+  --border-strong: #334155;
+
+  /* Tipografia */
+  --text-primary: #e2e8f0;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-inverse: #0f172a;
+
+  /* Marca e Acento */
+  --accent-primary: #38bdf8;
+  --accent-primary-hover: #7dd3fc;
+  --accent-primary-soft: rgba(56, 189, 248, 0.14);
+  --focus-ring: #38bdf8;
+
+  /* Cores fixas por pilar GRC (contraste calibrado para fundo escuro) */
+  --pillar-mitre: #fca5a5;
+  --pillar-mitre-bg: rgba(239, 68, 68, 0.14);
+  --pillar-mitre-border: rgba(248, 113, 113, 0.35);
+
+  --pillar-nist: #93c5fd;
+  --pillar-nist-bg: rgba(59, 130, 246, 0.14);
+  --pillar-nist-border: rgba(96, 165, 250, 0.35);
+
+  --pillar-cobit: #6ee7b7;
+  --pillar-cobit-bg: rgba(16, 185, 129, 0.14);
+  --pillar-cobit-border: rgba(52, 211, 153, 0.35);
+
+  --pillar-lgpd: #c4b5fd;
+  --pillar-lgpd-bg: rgba(139, 92, 246, 0.16);
+  --pillar-lgpd-border: rgba(167, 139, 250, 0.35);
+
+  /* Semântica de Criticidade */
+  --crit-critica: #fecaca;
+  --crit-critica-bg: rgba(220, 38, 38, 0.2);
+  --crit-critica-dot: #f87171;
+
+  --crit-alta: #fed7aa;
+  --crit-alta-bg: rgba(234, 88, 12, 0.2);
+  --crit-alta-dot: #fb923c;
+
+  --crit-media: #fef08a;
+  --crit-media-bg: rgba(202, 138, 4, 0.2);
+  --crit-media-dot: #facc15;
+
+  --crit-baixa: #bbf7d0;
+  --crit-baixa-bg: rgba(22, 163, 74, 0.2);
+  --crit-baixa-dot: #4ade80;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.42);
+}
+
+/* Reset e Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Cabeçalho */
+.site-header {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 1rem 0 0;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.brand-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.baseline-tag {
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.5rem;
+}
+
+.theme-toggle {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface-muted);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--accent-primary-soft);
+  border-color: var(--accent-primary);
+}
+
+/* Navegação por Abas */
+.tab-nav {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+}
+
+.tab-button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.tab-button:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-surface-muted);
+}
+
+.tab-button[aria-selected="true"] {
+  color: var(--accent-primary);
+  border-bottom-color: var(--accent-primary);
+}
+
+/* Conteúdo Principal */
+.site-main {
+  padding: 1.75rem 0 2.5rem;
+  min-height: calc(100vh - 200px);
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+.panel-header {
+  margin-bottom: 1.25rem;
+}
+
+.panel-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.panel-description {
+  margin: 0;
+  color: var(--text-secondary);
+  max-width: 72ch;
+}
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-title {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.card-body {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0.25rem 0;
+}
+
+/* Diferenciação de Forma:
+   - Frameworks (técnico, cantos retos 4px, monoespaçado, barra lateral colorida por pilar)
+   - Criticidade (pílula arredondada 9999px com indicador circular) */
+.badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.badge-framework {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  border-left-width: 3px;
+  background-color: var(--bg-surface-muted);
+  color: var(--text-primary);
+}
+
+.badge-framework--mitre {
+  color: var(--pillar-mitre);
+  background-color: var(--pillar-mitre-bg);
+  border-color: var(--pillar-mitre-border);
+  border-left-color: var(--pillar-mitre);
+}
+
+.badge-framework--nist {
+  color: var(--pillar-nist);
+  background-color: var(--pillar-nist-bg);
+  border-color: var(--pillar-nist-border);
+  border-left-color: var(--pillar-nist);
+}
+
+.badge-framework--cobit {
+  color: var(--pillar-cobit);
+  background-color: var(--pillar-cobit-bg);
+  border-color: var(--pillar-cobit-border);
+  border-left-color: var(--pillar-cobit);
+}
+
+.badge-framework--lgpd {
+  color: var(--pillar-lgpd);
+  background-color: var(--pillar-lgpd-bg);
+  border-color: var(--pillar-lgpd-border);
+  border-left-color: var(--pillar-lgpd);
+}
+
+.badge-criticidade {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+}
+
+.badge-criticidade::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.badge-criticidade--critica {
+  color: var(--crit-critica);
+  background-color: var(--crit-critica-bg);
+}
+
+.badge-criticidade--critica::before {
+  background-color: var(--crit-critica-dot);
+}
+
+.badge-criticidade--alta {
+  color: var(--crit-alta);
+  background-color: var(--crit-alta-bg);
+}
+
+.badge-criticidade--alta::before {
+  background-color: var(--crit-alta-dot);
+}
+
+.badge-criticidade--media {
+  color: var(--crit-media);
+  background-color: var(--crit-media-bg);
+}
+
+.badge-criticidade--media::before {
+  background-color: var(--crit-media-dot);
+}
+
+.badge-criticidade--baixa {
+  color: var(--crit-baixa);
+  background-color: var(--crit-baixa-bg);
+}
+
+.badge-criticidade--baixa::before {
+  background-color: var(--crit-baixa-dot);
+}
+
+/* Rodapé minimalista */
+.site-footer {
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  padding: 1rem 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Impressão */
+@media print {
+  :root,
+  [data-theme="dark"] {
+    --bg-page: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-surface-muted: #f8fafc;
+    --text-primary: #000000;
+    --text-secondary: #1e293b;
+    --text-muted: #475569;
+    --border-subtle: #94a3b8;
+    --border-strong: #64748b;
+  }
+
+  .theme-toggle,
+  .tab-nav {
+    display: none;
+  }
+
+  .site-main {
+    min-height: auto;
+    padding: 0.5rem 0;
+  }
+
+  .tab-panel[hidden] {
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  .card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .badge-framework,
+  .badge-criticidade {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

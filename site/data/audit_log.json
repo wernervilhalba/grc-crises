@@ -1,0 +1,621 @@
+{
+  "versao": "2.0",
+  "algoritmo": "SHA-256",
+  "data_base": "Dezembro/2026",
+  "genesis_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "total_blocos": 68,
+  "blocos": [
+    {
+      "indice": 0,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261230-64b017fc",
+      "caso_hash": "9798fd1fc0eba8e6f22eefcc73a27fead6908f6a2df1dc58e1fa356c3472e430",
+      "hash_anterior": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "c8f730aa2d73f374638e73b094a92abc441b79c6f84bc08c49825712ff0ef2cc"
+    },
+    {
+      "indice": 1,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261230-3399666f",
+      "caso_hash": "21e1a8ab92e7ea46d83a8494b0270a40a18844089b35a2f4b23bffb8001a0c96",
+      "hash_anterior": "c8f730aa2d73f374638e73b094a92abc441b79c6f84bc08c49825712ff0ef2cc",
+      "hash": "15ab0fef6e92d2c8af5a8e651b4daa42a7c753b7e60be3df9113891ca171c403"
+    },
+    {
+      "indice": 2,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261230-8e3e2376",
+      "caso_hash": "81e8fb6fff8a688d385b27d948ee42525f7ab0ab32a65eccd1cdd3884371271d",
+      "hash_anterior": "15ab0fef6e92d2c8af5a8e651b4daa42a7c753b7e60be3df9113891ca171c403",
+      "hash": "fafd5cec3918e9514bc3363a3316aa4c5d23b69a852e84a66694c21309eb73ee"
+    },
+    {
+      "indice": 3,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261230-ffb58bcc",
+      "caso_hash": "940e46b0ea046518ef878db82bb49ab7bdb628e720617be85eb79921846366d8",
+      "hash_anterior": "fafd5cec3918e9514bc3363a3316aa4c5d23b69a852e84a66694c21309eb73ee",
+      "hash": "b1905a7ed57ca50740e3084e9d5e4adfff3eb8e6de1fd9f56eba257cdd318bd4"
+    },
+    {
+      "indice": 4,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261230-740a395a",
+      "caso_hash": "80905e8cec53e4eafa445c9811a8a7018c25e8abfecc187d9861a4a93a2b565f",
+      "hash_anterior": "b1905a7ed57ca50740e3084e9d5e4adfff3eb8e6de1fd9f56eba257cdd318bd4",
+      "hash": "48c659e73455781643d31abebf295b43ef8fd28e9b3a6b9bceb0dd1654ddbf92"
+    },
+    {
+      "indice": 5,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261230-657ebf16",
+      "caso_hash": "7d96a43c225f6bf32186c3afd4a13cd9188e22aa3d9046e67eb947bdd88c0da4",
+      "hash_anterior": "48c659e73455781643d31abebf295b43ef8fd28e9b3a6b9bceb0dd1654ddbf92",
+      "hash": "eaf49ea5ddf8dab1ce9233d66a009fb7a4e5d92cf04f4132aa8af77d5ee31d20"
+    },
+    {
+      "indice": 6,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261230-4c67b367",
+      "caso_hash": "55e457329ce6a81fd686350614a53d10e485f05ca50a2688d8e4c7d566b9dc73",
+      "hash_anterior": "eaf49ea5ddf8dab1ce9233d66a009fb7a4e5d92cf04f4132aa8af77d5ee31d20",
+      "hash": "fb3e0a1ca0357eba95831b06032601f5befaa619ce540f93a7599c3d0429cb77"
+    },
+    {
+      "indice": 7,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-77dd481b",
+      "caso_hash": "3615c92307835b9fa3303824e6914384e2975a776674759191bea0a6f36ee9de",
+      "hash_anterior": "fb3e0a1ca0357eba95831b06032601f5befaa619ce540f93a7599c3d0429cb77",
+      "hash": "686c21c7442693be8e10b0295740f64f39b88f0299b055b53f9314cd3f435ff7"
+    },
+    {
+      "indice": 8,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-83b400ae",
+      "caso_hash": "b9b8cbe54a0aa472c4996ab26861ad490fb3189995060eb32ee93faaadb1fad4",
+      "hash_anterior": "686c21c7442693be8e10b0295740f64f39b88f0299b055b53f9314cd3f435ff7",
+      "hash": "00aa5ad3b64063721e32aa6cc915f13dd3f3709566be9e53861ddb21e9bddc19"
+    },
+    {
+      "indice": 9,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-f158eb37",
+      "caso_hash": "99e950c0c92860b1c98376af964cf92094ffc3ed13c38c2b87a0852382e495df",
+      "hash_anterior": "00aa5ad3b64063721e32aa6cc915f13dd3f3709566be9e53861ddb21e9bddc19",
+      "hash": "8bf88611e91edaccdc59f053077e083a9483bf3b518c3d45c9971f2b2a509937"
+    },
+    {
+      "indice": 10,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-38004a8a",
+      "caso_hash": "3bae3aedae7cdaf47a03a2a7e1e5f0ece3e0c10e32b22e6210ac840febc2bd7a",
+      "hash_anterior": "8bf88611e91edaccdc59f053077e083a9483bf3b518c3d45c9971f2b2a509937",
+      "hash": "1018ed0689605815c25f123c39608e2dfa2a45de08bfb5dee734354cc64c4f03"
+    },
+    {
+      "indice": 11,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-5104749f",
+      "caso_hash": "636ca9942b6a8365fcd1930076e0b8183c356b60d799a531bd2fe8baa5964017",
+      "hash_anterior": "1018ed0689605815c25f123c39608e2dfa2a45de08bfb5dee734354cc64c4f03",
+      "hash": "fc325197a4f6b753dc0e76d5501e30946821743b4eb65dc9d10c97e6b027cad9"
+    },
+    {
+      "indice": 12,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-ebd55465",
+      "caso_hash": "18c6847b85e9a9062f715685691f1c49e21d7ec067c4b14827b9f76b94c18d5e",
+      "hash_anterior": "fc325197a4f6b753dc0e76d5501e30946821743b4eb65dc9d10c97e6b027cad9",
+      "hash": "962095304e7eff26fedb2c6aaad31f1468ec3d0986136671f757e4b162e75511"
+    },
+    {
+      "indice": 13,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-e16eb2e8",
+      "caso_hash": "7e38a09a19d85e8981376b6095c90ea940dbcdcf317f99fd3867207a143d26df",
+      "hash_anterior": "962095304e7eff26fedb2c6aaad31f1468ec3d0986136671f757e4b162e75511",
+      "hash": "307738c44e6307792877cddac5e965cec3a7e54aa6ae7bb4ee9de03bca879b38"
+    },
+    {
+      "indice": 14,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-10684841",
+      "caso_hash": "2d24e13b2063a7652ef8b4b4966508eec558471750a1ab6d4dc821dab6b0726a",
+      "hash_anterior": "307738c44e6307792877cddac5e965cec3a7e54aa6ae7bb4ee9de03bca879b38",
+      "hash": "a05864c72d9c21ea1d69cdc639056a12991bb8e3e4c223a7079ae239e30caedf"
+    },
+    {
+      "indice": 15,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-6706d15d",
+      "caso_hash": "644b59437d4dd162c65cf456c73b398fbc3a6d418e8278f3b30053718b11ef64",
+      "hash_anterior": "a05864c72d9c21ea1d69cdc639056a12991bb8e3e4c223a7079ae239e30caedf",
+      "hash": "86a7321f239b1667d607c9b8ed8957567bc5bc8889e5546aba7aabf626352062"
+    },
+    {
+      "indice": 16,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-d1f4a598",
+      "caso_hash": "e07bde325da9a48d4c2b3d24faab17d83b9060cfae882cc5ad32b3df42f54906",
+      "hash_anterior": "86a7321f239b1667d607c9b8ed8957567bc5bc8889e5546aba7aabf626352062",
+      "hash": "fe8532c38d58040892c554913fb1b90c7a363893ab30e2a915a7cb5e4acfe5c2"
+    },
+    {
+      "indice": 17,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-1719252b",
+      "caso_hash": "f8f62ceae9f90e38f11ccc0b79b47e90d7fba4dfd5f58fb7876fbd37ee32e4b1",
+      "hash_anterior": "fe8532c38d58040892c554913fb1b90c7a363893ab30e2a915a7cb5e4acfe5c2",
+      "hash": "b857dda6d6baf216796c42ffbe0f16656074f4ea5771734e959d0aef670f64d6"
+    },
+    {
+      "indice": 18,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-c77d3ea8",
+      "caso_hash": "610ddbe4695be2d83377e9e132a5bff78b4a3623dbb88c80c319db63d502d186",
+      "hash_anterior": "b857dda6d6baf216796c42ffbe0f16656074f4ea5771734e959d0aef670f64d6",
+      "hash": "0c22cf605eb394ad3d30bc205b57185201445002cb885d56e11677d078d9d614"
+    },
+    {
+      "indice": 19,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-c0ab9771",
+      "caso_hash": "ba4f52dac20da49466d853816ee411d54f4487d3389081ac3af8e5ec65231783",
+      "hash_anterior": "0c22cf605eb394ad3d30bc205b57185201445002cb885d56e11677d078d9d614",
+      "hash": "fd2b7cc9ab68c523f14ee498072a3acd0a79567020bacec8a2f304dd0d4ef57a"
+    },
+    {
+      "indice": 20,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-c1dd741d",
+      "caso_hash": "ddc6c80cb8dc13c4e24947b902977a035e1717deb7d80cbfc624b8e62caf1bf4",
+      "hash_anterior": "fd2b7cc9ab68c523f14ee498072a3acd0a79567020bacec8a2f304dd0d4ef57a",
+      "hash": "4d261234440d9453baa78d84f0267b0df052f2cb2e8199d3203eb05cf68d6cee"
+    },
+    {
+      "indice": 21,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-f97da995",
+      "caso_hash": "c0250220c3ce094b4074c991b290db31c614b79d16a7be4d45e96f94407180e0",
+      "hash_anterior": "4d261234440d9453baa78d84f0267b0df052f2cb2e8199d3203eb05cf68d6cee",
+      "hash": "4d4e85d4129d2c7a9ece3f8750bd8ce14bc8a00df4799c68b9b20cd77fa52b70"
+    },
+    {
+      "indice": 22,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-d050727c",
+      "caso_hash": "a8461ec0f13a570cb84565dda6446b341edbf498943420f91a3060884cb3e658",
+      "hash_anterior": "4d4e85d4129d2c7a9ece3f8750bd8ce14bc8a00df4799c68b9b20cd77fa52b70",
+      "hash": "31b4598ecbdbf70060813b051cdc0ad61ba353230064834e6468fe197673aa87"
+    },
+    {
+      "indice": 23,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-8ed42eb7",
+      "caso_hash": "c4ef57858ebc2664863b7526d712bee6f829e89ddd1f68ac37246b6a799be816",
+      "hash_anterior": "31b4598ecbdbf70060813b051cdc0ad61ba353230064834e6468fe197673aa87",
+      "hash": "548342f1eb0dcbf4fe086a44ca51f149e11c58b809df62e0106d1e780f9d26f8"
+    },
+    {
+      "indice": 24,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-7b3ffdd8",
+      "caso_hash": "7f2024c83ab9a79eef9ec1315a85843d9fe0d9d2b7f4267a175e691f52822d45",
+      "hash_anterior": "548342f1eb0dcbf4fe086a44ca51f149e11c58b809df62e0106d1e780f9d26f8",
+      "hash": "6d9f5afec0bf388495746789168869dbc9fc45dbb58c8b771af2327beb5947f3"
+    },
+    {
+      "indice": 25,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-6414f8c6",
+      "caso_hash": "7b986fb74a099a30a7bfd02abf2247cbf709a1baf23b585af49e9b544f9bdd44",
+      "hash_anterior": "6d9f5afec0bf388495746789168869dbc9fc45dbb58c8b771af2327beb5947f3",
+      "hash": "2516afc5089ace3cd5aa18d215c0dd665af1570d7c6a56f95fe27aa32483aebf"
+    },
+    {
+      "indice": 26,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-a6a1413b",
+      "caso_hash": "0df79ac1e6507719cae1cb2093e54a6e666ae15ce24658418115cc044e80d6d4",
+      "hash_anterior": "2516afc5089ace3cd5aa18d215c0dd665af1570d7c6a56f95fe27aa32483aebf",
+      "hash": "fe8b6d97cb6d1d23a5ab5e0af216a507910cb934826f39949b8829941d5d9cc9"
+    },
+    {
+      "indice": 27,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-47e4565a",
+      "caso_hash": "ddf7a3607214bdbb0b6b54488e18cbb246c7aebc4f2cc13400f737e9a2730088",
+      "hash_anterior": "fe8b6d97cb6d1d23a5ab5e0af216a507910cb934826f39949b8829941d5d9cc9",
+      "hash": "fed474467828bfcfad610eba2edae0119a1766c2dfeb80f6d3e4916752ed205d"
+    },
+    {
+      "indice": 28,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-512b6e41",
+      "caso_hash": "2e14ebb296b814d52bcf8c78a6807cb83cf547bbc610abbe2f2f1ebe34c83c95",
+      "hash_anterior": "fed474467828bfcfad610eba2edae0119a1766c2dfeb80f6d3e4916752ed205d",
+      "hash": "244226468bdfff157c35af96c8094fcaf258ae61bb52f4e37769de9222e01e5f"
+    },
+    {
+      "indice": 29,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-12a8f959",
+      "caso_hash": "9797cf755eff27ead82bdf826da7cb9420584fb6d10c5d1f0cfac9d44a63703b",
+      "hash_anterior": "244226468bdfff157c35af96c8094fcaf258ae61bb52f4e37769de9222e01e5f",
+      "hash": "efafb692b838ce5077cb84259172138aea276c455be9e5f8de41c5eb7b9d5f2c"
+    },
+    {
+      "indice": 30,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-3dc64cd5",
+      "caso_hash": "63c244739f36bca6b7343ad75fd19dff822f18632b9423a0fa343373927cd7ff",
+      "hash_anterior": "efafb692b838ce5077cb84259172138aea276c455be9e5f8de41c5eb7b9d5f2c",
+      "hash": "474143ff2af3c4cd50b5b6e49b27b241468aaef8fdf774c6fb276074ee34af0b"
+    },
+    {
+      "indice": 31,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-50d18fe6",
+      "caso_hash": "a45476baf0eaad0198821c160b90925d182d5960a72922435a9d9685c97ca51a",
+      "hash_anterior": "474143ff2af3c4cd50b5b6e49b27b241468aaef8fdf774c6fb276074ee34af0b",
+      "hash": "48810a9129352fd182cea1a2d3a775d7bb33ae6dd626dafdbcc6fda9e1a15009"
+    },
+    {
+      "indice": 32,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261229-6a0f45db",
+      "caso_hash": "2690d2ec141c2316447113bbfaa02a4db4960aa8b59e854febbc58d8c3320b25",
+      "hash_anterior": "48810a9129352fd182cea1a2d3a775d7bb33ae6dd626dafdbcc6fda9e1a15009",
+      "hash": "6d7972ce811ff4870207b12fe9f7a7d94d4948fe8dae5aabbd2e41df5dc0b724"
+    },
+    {
+      "indice": 33,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261228-94b0606f",
+      "caso_hash": "b231c2846bebae7a347a05d3c288ffd65a5bc9bfc22961e44076c78c6827a59a",
+      "hash_anterior": "6d7972ce811ff4870207b12fe9f7a7d94d4948fe8dae5aabbd2e41df5dc0b724",
+      "hash": "4c568d38470c59d5f18388f4f59e558d5563cfc372ff1c4c7515a604e361162b"
+    },
+    {
+      "indice": 34,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261227-1b8c657b",
+      "caso_hash": "3c121fce324bc4e632cb5f7265d9360abf6c8cbc58e9581153d7bb01e0076e93",
+      "hash_anterior": "4c568d38470c59d5f18388f4f59e558d5563cfc372ff1c4c7515a604e361162b",
+      "hash": "222d146a3d6fdeea9cb6c86dd16e47f1ba274b0e90631626fedfe1969491dcf8"
+    },
+    {
+      "indice": 35,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261227-9da8f7ad",
+      "caso_hash": "17d1cc6569043758b2d71a00d360ece7770402263392f030561e69b90c17482f",
+      "hash_anterior": "222d146a3d6fdeea9cb6c86dd16e47f1ba274b0e90631626fedfe1969491dcf8",
+      "hash": "b25b8b1d140ff228ea63cfa9dad978abab092047cda52a6a4d4cecf57a566a7a"
+    },
+    {
+      "indice": 36,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261226-ddf328cb",
+      "caso_hash": "a396e605f71319214cc004643a065a8ffe27675ed3dc2512de16f55d264d8e5f",
+      "hash_anterior": "b25b8b1d140ff228ea63cfa9dad978abab092047cda52a6a4d4cecf57a566a7a",
+      "hash": "dec978b3b52e9ce2856a4c186c4e6823a92e87599fbd28cd7a00369d53d31563"
+    },
+    {
+      "indice": 37,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261228-9486ce74",
+      "caso_hash": "bed6ad58af95f277a69a491d3eb3cb1141718049ae7a13e175df14e510833043",
+      "hash_anterior": "dec978b3b52e9ce2856a4c186c4e6823a92e87599fbd28cd7a00369d53d31563",
+      "hash": "1910d4b7f3a399d032b61e91a9bf0e5e528c1021ba41dfc8fea7078b2311268c"
+    },
+    {
+      "indice": 38,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261228-84407ab2",
+      "caso_hash": "d3461f4e08ed0679eee992a4e6d0ed0f7ec4536c7eac2a442790350dac66554f",
+      "hash_anterior": "1910d4b7f3a399d032b61e91a9bf0e5e528c1021ba41dfc8fea7078b2311268c",
+      "hash": "4bc0fc24ccaed5b179f7eb1faae474902e651063cdcaef0b6e5621665adce983"
+    },
+    {
+      "indice": 39,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261228-0053f0b2",
+      "caso_hash": "0917892cc4688e6089fbd247fa58ec3de879563fc21581da7378dbd9fe758dfe",
+      "hash_anterior": "4bc0fc24ccaed5b179f7eb1faae474902e651063cdcaef0b6e5621665adce983",
+      "hash": "e36250ef5aa583cd33d11affcc6e79dccaf01d7c0e15622092fe2e315e328701"
+    },
+    {
+      "indice": 40,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261228-e62bf5fa",
+      "caso_hash": "9e073a756ae79f9a7eb863e81c94145d52a386e5ce05c216ac4c6c00d6cd864d",
+      "hash_anterior": "e36250ef5aa583cd33d11affcc6e79dccaf01d7c0e15622092fe2e315e328701",
+      "hash": "d52f8962b75eb0a92e52e28b4da384536f6fcb724ea56770a8c5c9052f90716e"
+    },
+    {
+      "indice": 41,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261226-aa325023",
+      "caso_hash": "85dd3b0f545014ec158c4c12a922b6155330ac01c3c22aaa68415819c5569115",
+      "hash_anterior": "d52f8962b75eb0a92e52e28b4da384536f6fcb724ea56770a8c5c9052f90716e",
+      "hash": "ac3ef8c5a3061e34b2ba9b9588ff07500913d7f62ba9ca70702a91c2ea1d2991"
+    },
+    {
+      "indice": 42,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261217-23a4122e",
+      "caso_hash": "74b316ee1b56e515363d9490fb65eccfa69fe96689a3f8312d420897848d1ae2",
+      "hash_anterior": "ac3ef8c5a3061e34b2ba9b9588ff07500913d7f62ba9ca70702a91c2ea1d2991",
+      "hash": "cebc0a6ec59842c55c2c55dc18ffe7c89f3ae92276c077dd5768651076db7247"
+    },
+    {
+      "indice": 43,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261217-f62c0f25",
+      "caso_hash": "13da21907a65210268edc97fde3d3fc592ea7500e6208e9107ac2e137cc2c441",
+      "hash_anterior": "cebc0a6ec59842c55c2c55dc18ffe7c89f3ae92276c077dd5768651076db7247",
+      "hash": "e398d3f4fea873600956b35d096ca3f9a57099814c15b080f04837f3bfcedef5"
+    },
+    {
+      "indice": 44,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261228-5724767d",
+      "caso_hash": "0f76d3b1f7fe58c5f732b06bdd4685632e03d597bfdca4f2aa3407ff94807460",
+      "hash_anterior": "e398d3f4fea873600956b35d096ca3f9a57099814c15b080f04837f3bfcedef5",
+      "hash": "f8ba2c6503b3f42edfe0e1e20bdee4001b26acd27a9bbb00170bdf0fa5eeb315"
+    },
+    {
+      "indice": 45,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261228-3c2f161a",
+      "caso_hash": "2856dc71b73170bca8f4bab4c4b9c73ddb02cd92a6e458a1319f59d6721727c5",
+      "hash_anterior": "f8ba2c6503b3f42edfe0e1e20bdee4001b26acd27a9bbb00170bdf0fa5eeb315",
+      "hash": "a381bb54cecee811e693376c26570cc457058746ebf0c823d1edcd258fd44803"
+    },
+    {
+      "indice": 46,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261228-3ae4f76e",
+      "caso_hash": "86d5783c77e5096f8f0d0e8e7e80c1809c424e087d84d414f7371bb7a23e02be",
+      "hash_anterior": "a381bb54cecee811e693376c26570cc457058746ebf0c823d1edcd258fd44803",
+      "hash": "7cacd13bc85db3af429f50e0880ab1dcdc781b04099738281676f1a6816c54ad"
+    },
+    {
+      "indice": 47,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261223-20f8e350",
+      "caso_hash": "376121568f53118ea70e18374fc0b49af1a054c32eaba1a75eb8f6d33908c015",
+      "hash_anterior": "7cacd13bc85db3af429f50e0880ab1dcdc781b04099738281676f1a6816c54ad",
+      "hash": "a7263b8f48f1c14f1376ad7fddf66a1eeac5648407029530285f91e4cfdf6d6f"
+    },
+    {
+      "indice": 48,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261223-c396ca1f",
+      "caso_hash": "2c4281e5522dbdee729b5006d4f531e27e2ca6cd69ca9cae8e8f086d51b9a7be",
+      "hash_anterior": "a7263b8f48f1c14f1376ad7fddf66a1eeac5648407029530285f91e4cfdf6d6f",
+      "hash": "ecec1bc48816b67613aff59853d725374220756411da0f8e94658fb1f68e356f"
+    },
+    {
+      "indice": 49,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261223-451e7fa8",
+      "caso_hash": "3215d24cb81e80eb4e4ffa87dee80309a61df7ee7d4f5fa637a789f5a31612e1",
+      "hash_anterior": "ecec1bc48816b67613aff59853d725374220756411da0f8e94658fb1f68e356f",
+      "hash": "ec0b6ba8dd29fec53422acc7fa58d441ef58603f01fc4c14aafea3161adb431f"
+    },
+    {
+      "indice": 50,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261223-c025a5e8",
+      "caso_hash": "5d680a92d278dbc48fcf8624cec134c852a436718ae7708279b171163ee8fb1c",
+      "hash_anterior": "ec0b6ba8dd29fec53422acc7fa58d441ef58603f01fc4c14aafea3161adb431f",
+      "hash": "829a2be4f3cc24dcace26b1689311e09b2736975615ac7bbb212d82507a7b512"
+    },
+    {
+      "indice": 51,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261222-8df4371c",
+      "caso_hash": "2a91c4a4e33ec3d60a1606bbd595389c250fa52bceab8cb03419d34bf5685d3f",
+      "hash_anterior": "829a2be4f3cc24dcace26b1689311e09b2736975615ac7bbb212d82507a7b512",
+      "hash": "4dd7b7543ce877df7aadf68c201e8c3343becde1fd02688e085f5c5688317584"
+    },
+    {
+      "indice": 52,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261222-956ba9f0",
+      "caso_hash": "e8bfa3e22cf4fa63927b2e87a02e2adc409d505ba7c67f2cde85bdd7e240eaf0",
+      "hash_anterior": "4dd7b7543ce877df7aadf68c201e8c3343becde1fd02688e085f5c5688317584",
+      "hash": "d7953256879b89d0a2fce65fdb0db0325ce2a44ef127d987f1011a3df26c1cf7"
+    },
+    {
+      "indice": 53,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261218-d306a8b5",
+      "caso_hash": "b7ea5d3b6531a5d9a07082959bed49aaa9c4cf68baeb08098ccd4cb3fcc023c3",
+      "hash_anterior": "d7953256879b89d0a2fce65fdb0db0325ce2a44ef127d987f1011a3df26c1cf7",
+      "hash": "e2ebe7c64675126ce90839fd19c1b122382263234ffabc0c9b5a5360f7240493"
+    },
+    {
+      "indice": 54,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261218-f74cde73",
+      "caso_hash": "203b0ffbe11375d655f145536e827988e99044a2e5c2dfea42a86853ecefa248",
+      "hash_anterior": "e2ebe7c64675126ce90839fd19c1b122382263234ffabc0c9b5a5360f7240493",
+      "hash": "2ca907b2407a3355da0cd8016fc8622ee885a208cb296e2531dc3f91abf8de38"
+    },
+    {
+      "indice": 55,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261218-5380516c",
+      "caso_hash": "6077678a2d164c7d1e03994955e7ef9b754d85ada6feee12ff5a7c8ba9bcda04",
+      "hash_anterior": "2ca907b2407a3355da0cd8016fc8622ee885a208cb296e2531dc3f91abf8de38",
+      "hash": "d260f5a94f25b7b5c809d41358338fd7c8ab5b753b5ddbe7b440a6611d76fc4b"
+    },
+    {
+      "indice": 56,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261218-0f6d531b",
+      "caso_hash": "059fc8da95904a8f957aa31ed47e8e947d0957fdec7640fedf99667452f310a5",
+      "hash_anterior": "d260f5a94f25b7b5c809d41358338fd7c8ab5b753b5ddbe7b440a6611d76fc4b",
+      "hash": "1ce7ef1d8f1f30ab788c4d708610d3415c2e25f18acb76c05ff9c0506ec867bd"
+    },
+    {
+      "indice": 57,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261218-ff0b32bd",
+      "caso_hash": "0022e40be649199a95f08744e1a6589b6a37782f00397b2563534f6c43b930d7",
+      "hash_anterior": "1ce7ef1d8f1f30ab788c4d708610d3415c2e25f18acb76c05ff9c0506ec867bd",
+      "hash": "6c11932f301003c906a9d633e3097b92acb2cd45b5569b3e902aeb170627806a"
+    },
+    {
+      "indice": 58,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261218-076e1a3a",
+      "caso_hash": "375ab9ac3b5ebc6b9793650ed6ee9a960cd8ae993da6a09906168d93ddf39742",
+      "hash_anterior": "6c11932f301003c906a9d633e3097b92acb2cd45b5569b3e902aeb170627806a",
+      "hash": "d8400fb28496c1270b6f25f6d7067b469ccf783f74757adf3c17745e819e1a8b"
+    },
+    {
+      "indice": 59,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261228-4da3ba66",
+      "caso_hash": "7d8c013bc96a544e6d750bd04d64673b90c7a6f42d12a413c7bc11b85e88a518",
+      "hash_anterior": "d8400fb28496c1270b6f25f6d7067b469ccf783f74757adf3c17745e819e1a8b",
+      "hash": "c0032aca58452e5a74bcf0f354c7c010c1a4f100c74f4be3868523232dc2ee66"
+    },
+    {
+      "indice": 60,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261228-4e37b987",
+      "caso_hash": "49eb916b0d77abbc0d0268426cf8ce5aa40a0435975ff22645e429d12a7f4994",
+      "hash_anterior": "c0032aca58452e5a74bcf0f354c7c010c1a4f100c74f4be3868523232dc2ee66",
+      "hash": "9bfb30ead86a1fb1b81501c1ada68d7b470c1bc6064fe52170719c4cdae20c17"
+    },
+    {
+      "indice": 61,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261228-6a0d9907",
+      "caso_hash": "61307517f086df97670eeaf77eaad9af665de419b3884b799317d4b5cf9595d8",
+      "hash_anterior": "9bfb30ead86a1fb1b81501c1ada68d7b470c1bc6064fe52170719c4cdae20c17",
+      "hash": "6477bef1ef6a5e41ce7c368423bdaa33746f1eacd5bd0b0bb6882a1b2be733fb"
+    },
+    {
+      "indice": 62,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261227-br001a",
+      "caso_hash": "71f79a7d4072ac2978fdff9417a1f2166d80605a08681c30d9e03a834749d8a9",
+      "hash_anterior": "6477bef1ef6a5e41ce7c368423bdaa33746f1eacd5bd0b0bb6882a1b2be733fb",
+      "hash": "7a712c2c4c3fabe7a41bdeb4578e091d8a75b5a3229d02d7f1cb4074f4165a99"
+    },
+    {
+      "indice": 63,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261226-kev02b",
+      "caso_hash": "9f9a7e62d7bef4160c671752501713a0017ff0dbc6fa19ba8f20cc97e3711f99",
+      "hash_anterior": "7a712c2c4c3fabe7a41bdeb4578e091d8a75b5a3229d02d7f1cb4074f4165a99",
+      "hash": "ab84be5494e30011fc3cc3a4ed27ec7b6e11512f06c704b7fbe838a8d0f2851f"
+    },
+    {
+      "indice": 64,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261225-br003c",
+      "caso_hash": "8578aaefea4c1795d8d982e2b1cff129f0b5c01dd2c782d18e757b6c37f225fe",
+      "hash_anterior": "ab84be5494e30011fc3cc3a4ed27ec7b6e11512f06c704b7fbe838a8d0f2851f",
+      "hash": "5cfcc5c9a6202286c2174715cda6af7a76ed8d23cedcc5db8f547952381cc100"
+    },
+    {
+      "indice": 65,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261224-lat04d",
+      "caso_hash": "bfcbe5a6d40cfdc8065dfc1f775d93749e34d1296c4a0f293a669324a0bd19f1",
+      "hash_anterior": "5cfcc5c9a6202286c2174715cda6af7a76ed8d23cedcc5db8f547952381cc100",
+      "hash": "85e2b7b9887df95351f9b97f07b1a5d596d6a946b43a00d3bf73887cfc7ede51"
+    },
+    {
+      "indice": 66,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261223-sup05e",
+      "caso_hash": "70ef4ebb02e307401dec5308baff6ae59fdf26715f5407ed2a97a6a86965683b",
+      "hash_anterior": "85e2b7b9887df95351f9b97f07b1a5d596d6a946b43a00d3bf73887cfc7ede51",
+      "hash": "4a54de728ac7685a1107b1a31260f8c430b7d76f81f2fa94cc5702dba6e8d864"
+    },
+    {
+      "indice": 67,
+      "timestamp": "2026-12-30T00:00:00.000Z",
+      "acao": "INGESTAO_CASO",
+      "caso_id": "cti-20261222-kev06f",
+      "caso_hash": "49c622ce7ac96ce90c3b3d83e485b9112d0521addb2484eaa80b2943488a76c5",
+      "hash_anterior": "4a54de728ac7685a1107b1a31260f8c430b7d76f81f2fa94cc5702dba6e8d864",
+      "hash": "82d8c6e250936b38e1d62da4adc74e2abfc5b06eae109894ec11686ff1da6cac"
+    }
+  ]
+}

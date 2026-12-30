@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Observatório CTI e GRC">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0f172a"/>
+  <path d="M32 10L50 18v13c0 12.2-7.7 20.9-18 23.8C21.7 51.9 14 43.2 14 31V18L32 10z" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="31" r="9" fill="none" stroke="#10b981" stroke-width="2"/>
+  <circle cx="32" cy="31" r="3" fill="#38bdf8"/>
+  <line x1="32" y1="19" x2="32" y2="22" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+  <line x1="32" y1="40" x2="32" y2="43" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+  <line x1="20" y1="31" x2="23" y2="31" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+  <line x1="41" y1="31" x2="44" y2="31" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+</svg>

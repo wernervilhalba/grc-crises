@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Observatório CTI & GRC v2 — Simulador de Decisão de Crise, LGPD/ANPD (Res. 15/2024), Desafio Tabletop e Correlação MITRE/NIST/COBIT." />
+    <title>Observatório CTI &amp; GRC v2</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <div class="header-top">
+          <div class="brand">
+            <img class="brand-mark" src="./favicon.svg" alt="" width="36" height="36" />
+            <div>
+              <h1 class="brand-title">Observatório CTI &amp; GRC</h1>
+              <p class="brand-subtitle">v2 — Decisão de Crise, LGPD/ANPD &amp; Tabletop</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <span class="baseline-tag">Base: Dezembro/2026</span>
+            <button
+              id="theme-toggle"
+              class="theme-toggle"
+              type="button"
+              aria-label="Alternar tema claro ou escuro"
+            >
+              Tema: Claro
+            </button>
+          </div>
+        </div>
+
+        <nav class="tab-nav" role="tablist" aria-label="Módulos do Observatório">
+          <button
+            id="tab-simulador"
+            class="tab-button"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-simulador"
+            data-tab="simulador"
+          >
+            1. Simulador de Crise
+          </button>
+          <button
+            id="tab-tabletop"
+            class="tab-button"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-tabletop"
+            data-tab="tabletop"
+          >
+            2. Desafio Tabletop
+          </button>
+          <button
+            id="tab-acervo"
+            class="tab-button"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-acervo"
+            data-tab="acervo"
+          >
+            3. Acervo &amp; Correlação
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <div class="container">
+        <section
+          id="panel-simulador"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-simulador"
+          data-panel="simulador"
+        >
+          <header class="panel-header">
+            <h2 class="panel-title">1. Simulador de Crise (LGPD / ANPD)</h2>
+            <p class="panel-description">
+              Fundação carregada com o motor de decisão da Resolução CD/ANPD nº 15/2024
+              (Ramo 5A vs 5B, prazos de 3 ou 6 dias úteis para EPP e registro interno obrigatório de 5 anos).
+            </p>
+          </header>
+          <div id="simulador-root" class="grid-cards">
+            <article class="card">
+              <h3 class="card-title">Motor Regulatório LGPD</h3>
+              <p class="metric-value" id="metric-norma">Res. 15/2024</p>
+              <p class="card-body">4 critérios objetivos ativos para avaliação de risco relevante.</p>
+              <div class="badge-group">
+                <span class="badge-framework badge-framework--lgpd">ART48</span>
+                <span class="badge-framework badge-framework--lgpd">RES15_ART5</span>
+                <span class="badge-criticidade badge-criticidade--critica">Ramo 5B</span>
+              </div>
+            </article>
+            <article class="card">
+              <h3 class="card-title">Referência de Governança</h3>
+              <p class="metric-value">5 anos</p>
+              <p class="card-body">Guarda mínima do registro interno obrigatório (Art. 10), inclusive no Ramo 5A.</p>
+              <div class="badge-group">
+                <span class="badge-framework badge-framework--cobit">EDM03</span>
+                <span class="badge-framework badge-framework--cobit">MEA03</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section
+          id="panel-tabletop"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-tabletop"
+          data-panel="tabletop"
+          hidden
+        >
+          <header class="panel-header">
+            <h2 class="panel-title">2. Desafio Tabletop</h2>
+            <p class="panel-description">
+              Motor de pontuação (0–100), faixas qualitativas e pistas GRC dinâmicas prontos para os
+              exercícios de mesa da Etapa 2.
+            </p>
+          </header>
+          <div id="tabletop-root" class="grid-cards">
+            <article class="card">
+              <h3 class="card-title">Cenários Auditados</h3>
+              <p class="metric-value" id="metric-cenarios">3</p>
+              <p class="card-body">Ransomware, Zero-Day VPN e Phishing em larga escala com data-base Dezembro/2026.</p>
+              <div class="badge-group">
+                <span class="badge-framework badge-framework--mitre">T1486</span>
+                <span class="badge-framework badge-framework--nist">RS.MI</span>
+                <span class="badge-criticidade badge-criticidade--alta">Tabletop</span>
+              </div>
+            </article>
+            <article class="card">
+              <h3 class="card-title">Faixas de Prontidão</h3>
+              <p class="metric-value">&ge;80 / 50–79 / &lt;50</p>
+              <p class="card-body">Feedback pedagógico com até 3 pistas GRC sem revelar o texto literal dos cards.</p>
+              <div class="badge-group">
+                <span class="badge-framework badge-framework--cobit">DSS04</span>
+                <span class="badge-framework badge-framework--nist">RC.RP</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section
+          id="panel-acervo"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-acervo"
+          data-panel="acervo"
+          hidden
+        >
+          <header class="panel-header">
+            <h2 class="panel-title">3. Acervo &amp; Correlação</h2>
+            <p class="panel-description">
+              Base de casos auditada e cadeia SHA-256 verificável via Web Crypto API, correlacionando
+              MITRE ATT&amp;CK, NIST CSF 2.0, COBIT 2019 e LGPD/ANPD.
+            </p>
+          </header>
+          <div id="acervo-root" class="grid-cards">
+            <article class="card">
+              <h3 class="card-title">Casos Correlacionados</h3>
+              <p class="metric-value" id="metric-casos">—</p>
+              <p class="card-body">Registros com cobertura mínima de MITRE, NIST e COBIT.</p>
+              <div class="badge-group">
+                <span class="badge-framework badge-framework--mitre">MITRE</span>
+                <span class="badge-framework badge-framework--nist">NIST CSF 2.0</span>
+                <span class="badge-framework badge-framework--cobit">COBIT 2019</span>
+                <span class="badge-framework badge-framework--lgpd">LGPD</span>
+              </div>
+            </article>
+            <article class="card">
+              <h3 class="card-title">Cadeia de Auditoria SHA-256</h3>
+              <p class="metric-value" id="metric-audit">—</p>
+              <p class="card-body" id="audit-status-text">Verificação pronta para execução local no navegador.</p>
+              <div class="badge-group">
+                <span class="badge-criticidade badge-criticidade--baixa" id="audit-badge">Fundação v2</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Observatório CTI &amp; GRC v2 &middot; ES Modules nativos (zero dependências)</span>
+        <span>Referência normativa: Res. CD/ANPD nº 15/2024 &middot; Dezembro/2026</span>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
