@@ -23,9 +23,12 @@ function listarArquivos(dirUrl) {
 
 const arquivosSite = listarArquivos(SITE_DIR);
 
-test('segurança estática em site/: zero innerHTML, eval, handlers inline, scripts inline e CDNs', () => {
+test('segurança estática em site/: zero DOM/eval inseguros, handlers inline, scripts inline e CDNs', () => {
   const violacoes = [];
   const regexInnerHtml = new RegExp('inner' + 'HTML', 'i');
+  const regexOuterHtml = new RegExp('outer' + 'HTML', 'i');
+  const regexInsertAdjacent = new RegExp('insertAdjacent' + 'HTML', 'i');
+  const regexDocWrite = new RegExp('document\\s*\\.\\s*' + 'write', 'i');
   const regexEval = new RegExp('\\beval\\s*\\(', 'i');
   const regexNewFunction = new RegExp('new\\s+Function\\s*\\(', 'i');
   const regexInlineHandler = /\son[a-z]+\s*=\s*["']/i;
@@ -39,7 +42,12 @@ test('segurança estática em site/: zero innerHTML, eval, handlers inline, scri
     const conteudo = readFileSync(arq.url, 'utf8');
     const rel = arq.url.pathname;
 
-    if (regexInnerHtml.test(conteudo)) {
+    if (
+      regexInnerHtml.test(conteudo)
+      || regexOuterHtml.test(conteudo)
+      || regexInsertAdjacent.test(conteudo)
+      || regexDocWrite.test(conteudo)
+    ) {
       violacoes.push(`Uso proibido de manipulação HTML insegura em ${rel}`);
     }
     if (regexEval.test(conteudo) || regexNewFunction.test(conteudo)) {
@@ -72,7 +80,45 @@ test('segurança estática em site/: zero innerHTML, eval, handlers inline, scri
   assert.deepEqual(violacoes, []);
 });
 
-test('site/_headers contém todos os headers HTTP obrigatórios do Cloudflare Pages', () => {
+test('nenhum target="_blank" em site/ existe sem rel="noopener noreferrer"', () => {
+  const violacoes = [];
+
+  for (const arq of arquivosSite) {
+    if (arq.ext !== '.html' && arq.ext !== '.js' && arq.ext !== '.mjs') {
+      continue;
+    }
+    const conteudo = readFileSync(arq.url, 'utf8');
+    const relPath = arq.url.pathname;
+
+    if (arq.ext === '.html') {
+      const tags = [...conteudo.matchAll(/<a\b[^>]*>/gi)];
+      for (const match of tags) {
+        const tag = match[0];
+        if (/target\s*=\s*["']_blank["']/i.test(tag)) {
+          const relMatch = tag.match(/rel\s*=\s*["']([^"']*)["']/i);
+          const relValue = (relMatch?.[1] || '').toLowerCase();
+          if (!relValue.includes('noopener') || !relValue.includes('noreferrer')) {
+            violacoes.push(`Link target="_blank" sem noopener/noreferrer em ${relPath}`);
+          }
+        }
+      }
+    } else {
+      const linhas = conteudo.split(/\r?\n/);
+      for (let i = 0; i < linhas.length; i += 1) {
+        if (/['"]_blank['"]/.test(linhas[i])) {
+          const janela = linhas.slice(Math.max(0, i - 3), Math.min(linhas.length, i + 4)).join(' ').toLowerCase();
+          if (!janela.includes('noopener') || !janela.includes('noreferrer')) {
+            violacoes.push(`Atribuição _blank sem noopener/noreferrer em ${relPath}:${i + 1}`);
+          }
+        }
+      }
+    }
+  }
+
+  assert.deepEqual(violacoes, []);
+});
+
+test('site/_headers contém todos os headers HTTP obrigatórios do Cloudflare Pages e isolamento cross-origin', () => {
   const headers = readFileSync(new URL('../site/_headers', import.meta.url), 'utf8');
   const obrigatorios = [
     "Content-Security-Policy: default-src 'self'",
@@ -84,6 +130,8 @@ test('site/_headers contém todos os headers HTTP obrigatórios do Cloudflare Pa
     'X-Frame-Options: DENY',
     'Referrer-Policy: no-referrer',
     'Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()',
+    'Cross-Origin-Opener-Policy: same-origin',
+    'Cross-Origin-Resource-Policy: same-origin',
   ];
   for (const trecho of obrigatorios) {
     assert.ok(headers.includes(trecho), `Header ausente: ${trecho}`);

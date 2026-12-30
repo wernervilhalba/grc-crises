@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Observatório CTI & GRC v2 — Design Tokens & Shell Styles
+   Observatório CTI & GRC v2 — Design Tokens & Interface
    Tema claro Slate (padrão) + [data-theme="dark"] ("SOC Calmo")
    Zero URLs externas (pilha tipográfica nativa do sistema).
    ========================================================================== */
 
 :root {
   /* Superfícies — Tema Claro Slate */
-  --bg-page: #f8fafc;
+  --bg-page: #f4f7fb;
   --bg-surface: #ffffff;
   --bg-surface-muted: #f1f5f9;
   --bg-surface-elevated: #ffffff;
@@ -17,18 +17,21 @@
   --text-primary: #0f172a;
   --text-secondary: #334155;
   --text-muted: #64748b;
-  --text-inverse: #f8fafc;
+  --text-inverse: #ffffff;
 
   /* Marca e Acento */
   --accent-primary: #0284c7;
   --accent-primary-hover: #0369a1;
   --accent-primary-soft: #e0f2fe;
-  --focus-ring: #0ea5e9;
+  --accent-royal: #2563eb;
+  --accent-royal-hover: #1d4ed8;
+  --accent-royal-soft: #eff6ff;
+  --focus-ring: #2563eb;
 
-  /* Cores fixas por pilar GRC */
-  --pillar-mitre: #b91c1c;
-  --pillar-mitre-bg: #fef2f2;
-  --pillar-mitre-border: #fecaca;
+  /* Cores fixas por pilar GRC (MITRE ardósia, NIST azul, COBIT verde, LGPD violeta) */
+  --pillar-mitre: #334155;
+  --pillar-mitre-bg: #f1f5f9;
+  --pillar-mitre-border: #cbd5e1;
 
   --pillar-nist: #1d4ed8;
   --pillar-nist-bg: #eff6ff;
@@ -39,8 +42,13 @@
   --pillar-cobit-border: #a7f3d0;
 
   --pillar-lgpd: #6d28d9;
-  --pillar-lgpd-bg: #f5f3ff;
-  --pillar-lgpd-border: #ddd6fe;
+  --pillar-lgpd-bg: #f3f0ff;
+  --pillar-lgpd-border: #d8cdfd;
+
+  /* Destaque nó Incidente no DAG */
+  --node-incidente: #b91c1c;
+  --node-incidente-bg: #fef2f2;
+  --node-incidente-border: #fca5a5;
 
   /* Semântica de Criticidade */
   --crit-critica: #991b1b;
@@ -59,14 +67,21 @@
   --crit-baixa-bg: #dcfce7;
   --crit-baixa-dot: #16a34a;
 
+  /* Status de sucesso / Stepper */
+  --success: #15803d;
+  --success-bg: #ecfdf5;
+  --success-border: #86efac;
+
   /* Espaçamento, Raios e Sombras */
   --radius-sm: 4px;
+  --radius-tag: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-pill: 9999px;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-  --max-width: 1200px;
+  --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.22);
+  --max-width: 1320px;
 
   /* Fontes do sistema */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -92,44 +107,56 @@
   --accent-primary: #38bdf8;
   --accent-primary-hover: #7dd3fc;
   --accent-primary-soft: rgba(56, 189, 248, 0.14);
-  --focus-ring: #38bdf8;
+  --accent-royal: #3b82f6;
+  --accent-royal-hover: #60a5fa;
+  --accent-royal-soft: rgba(59, 130, 246, 0.18);
+  --focus-ring: #60a5fa;
 
-  /* Cores fixas por pilar GRC (contraste calibrado para fundo escuro) */
-  --pillar-mitre: #fca5a5;
-  --pillar-mitre-bg: rgba(239, 68, 68, 0.14);
-  --pillar-mitre-border: rgba(248, 113, 113, 0.35);
+  /* Cores fixas por pilar GRC (MITRE ardósia, NIST azul, COBIT verde, LGPD violeta) */
+  --pillar-mitre: #cbd5e1;
+  --pillar-mitre-bg: rgba(148, 163, 184, 0.14);
+  --pillar-mitre-border: rgba(148, 163, 184, 0.38);
 
   --pillar-nist: #93c5fd;
-  --pillar-nist-bg: rgba(59, 130, 246, 0.14);
-  --pillar-nist-border: rgba(96, 165, 250, 0.35);
+  --pillar-nist-bg: rgba(59, 130, 246, 0.15);
+  --pillar-nist-border: rgba(96, 165, 250, 0.38);
 
   --pillar-cobit: #6ee7b7;
   --pillar-cobit-bg: rgba(16, 185, 129, 0.14);
-  --pillar-cobit-border: rgba(52, 211, 153, 0.35);
+  --pillar-cobit-border: rgba(52, 211, 153, 0.38);
 
   --pillar-lgpd: #c4b5fd;
-  --pillar-lgpd-bg: rgba(139, 92, 246, 0.16);
-  --pillar-lgpd-border: rgba(167, 139, 250, 0.35);
+  --pillar-lgpd-bg: rgba(139, 92, 246, 0.18);
+  --pillar-lgpd-border: rgba(167, 139, 250, 0.4);
+
+  --node-incidente: #fca5a5;
+  --node-incidente-bg: rgba(239, 68, 68, 0.16);
+  --node-incidente-border: rgba(248, 113, 113, 0.42);
 
   /* Semântica de Criticidade */
   --crit-critica: #fecaca;
-  --crit-critica-bg: rgba(220, 38, 38, 0.2);
+  --crit-critica-bg: rgba(220, 38, 38, 0.22);
   --crit-critica-dot: #f87171;
 
   --crit-alta: #fed7aa;
-  --crit-alta-bg: rgba(234, 88, 12, 0.2);
+  --crit-alta-bg: rgba(234, 88, 12, 0.22);
   --crit-alta-dot: #fb923c;
 
   --crit-media: #fef08a;
-  --crit-media-bg: rgba(202, 138, 4, 0.2);
+  --crit-media-bg: rgba(202, 138, 4, 0.22);
   --crit-media-dot: #facc15;
 
   --crit-baixa: #bbf7d0;
-  --crit-baixa-bg: rgba(22, 163, 74, 0.2);
+  --crit-baixa-bg: rgba(22, 163, 74, 0.22);
   --crit-baixa-dot: #4ade80;
+
+  --success: #4ade80;
+  --success-bg: rgba(22, 163, 74, 0.16);
+  --success-border: rgba(74, 222, 128, 0.38);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.65);
 }
 
 /* Reset e Base */
@@ -146,9 +173,13 @@ body {
   background-color: var(--bg-page);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+body.modal-open {
+  overflow: hidden;
 }
 
 :focus-visible {
@@ -175,119 +206,135 @@ body {
   padding: 0 1.25rem;
 }
 
-/* Cabeçalho */
+/* ==========================================================================
+   Cabeçalho Executivo (3 partes: marca | 3 abas em pílula | atualização + tema)
+   ========================================================================== */
 .site-header {
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
-  padding: 1rem 0 0;
+  padding: 0.7rem 0;
 }
 
-.header-top {
+.header-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
-  padding-bottom: 1rem;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
+  min-width: 0;
 }
 
 .brand-mark {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
+  color: var(--accent-royal);
 }
 
 .brand-title {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  line-height: 1.2;
   color: var(--text-primary);
 }
 
 .brand-subtitle {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.76rem;
   color: var(--text-muted);
+  line-height: 1.3;
 }
 
-.header-actions {
-  display: flex;
+.tab-nav {
+  display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-}
-
-.baseline-tag {
-  font-size: 0.75rem;
-  font-family: var(--font-mono);
-  color: var(--text-secondary);
+  gap: 0.25rem;
+  padding: 0.25rem;
   background-color: var(--bg-surface-muted);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 0.25rem 0.5rem;
-}
-
-.theme-toggle {
-  appearance: none;
-  border: 1px solid var(--border-strong);
-  background-color: var(--bg-surface-muted);
-  color: var(--text-primary);
-  font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding: 0.4rem 0.75rem;
   border-radius: var(--radius-md);
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.theme-toggle:hover {
-  background-color: var(--accent-primary-soft);
-  border-color: var(--accent-primary);
-}
-
-/* Navegação por Abas */
-.tab-nav {
-  display: flex;
-  gap: 0.25rem;
   overflow-x: auto;
+  max-width: 100%;
 }
 
 .tab-button {
   appearance: none;
   background: transparent;
   border: 0;
-  border-bottom: 3px solid transparent;
+  border-radius: var(--radius-tag);
   color: var(--text-secondary);
   font-family: inherit;
-  font-size: 0.92rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  padding: 0.75rem 1rem;
+  padding: 0.45rem 0.9rem;
   cursor: pointer;
   white-space: nowrap;
-  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .tab-button:hover {
   color: var(--text-primary);
-  background-color: var(--bg-surface-muted);
+  background-color: var(--bg-surface);
 }
 
 .tab-button[aria-selected="true"] {
-  color: var(--accent-primary);
-  border-bottom-color: var(--accent-primary);
+  color: #ffffff;
+  background-color: var(--accent-royal);
+  box-shadow: var(--shadow-sm);
 }
 
-/* Conteúdo Principal */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.update-pill {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 0.3rem 0.75rem;
+  white-space: nowrap;
+}
+
+.theme-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--accent-royal-soft);
+  border-color: var(--accent-royal);
+  color: var(--accent-royal);
+}
+
+/* ==========================================================================
+   Conteúdo Principal e Cards Base
+   ========================================================================== */
 .site-main {
-  padding: 1.75rem 0 2.5rem;
-  min-height: calc(100vh - 200px);
+  padding: 1.25rem 0 2rem;
+  min-height: calc(100vh - 135px);
 }
 
 .tab-panel[hidden] {
@@ -300,7 +347,7 @@ body {
 
 .panel-title {
   margin: 0 0 0.35rem;
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -334,7 +381,7 @@ body {
 
 .card-body {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: var(--text-secondary);
 }
 
@@ -346,9 +393,85 @@ body {
   margin: 0.25rem 0;
 }
 
-/* Diferenciação de Forma:
-   - Frameworks (técnico, cantos retos 4px, monoespaçado, barra lateral colorida por pilar)
-   - Criticidade (pílula arredondada 9999px com indicador circular) */
+/* Botões utilitários */
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-sm {
+  font-size: 0.78rem;
+  padding: 0.35rem 0.7rem;
+}
+
+.btn-icon {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background-color: var(--accent-royal);
+  border-color: var(--accent-royal);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-royal-hover);
+  border-color: var(--accent-royal-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-surface-muted);
+  border-color: var(--accent-royal);
+}
+
+.btn-link-subtle {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0.15rem 0.3rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-royal);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.btn-link-subtle:hover {
+  background-color: var(--accent-royal-soft);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Diferenciação de Forma:
+   - Frameworks: retangulares 6px com borda fina e identidade fixa por pilar
+   - Criticidade: pílula 9999px com marcador circular
+   ========================================================================== */
 .badge-group {
   display: flex;
   flex-wrap: wrap;
@@ -360,14 +483,13 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  padding: 0.2rem 0.5rem;
-  border-radius: var(--radius-sm);
+  line-height: 1.25;
+  padding: 0.28rem 0.6rem;
+  border-radius: var(--radius-tag);
   border: 1px solid var(--border-strong);
-  border-left-width: 3px;
   background-color: var(--bg-surface-muted);
   color: var(--text-primary);
 }
@@ -376,40 +498,35 @@ body {
   color: var(--pillar-mitre);
   background-color: var(--pillar-mitre-bg);
   border-color: var(--pillar-mitre-border);
-  border-left-color: var(--pillar-mitre);
 }
 
 .badge-framework--nist {
   color: var(--pillar-nist);
   background-color: var(--pillar-nist-bg);
   border-color: var(--pillar-nist-border);
-  border-left-color: var(--pillar-nist);
 }
 
 .badge-framework--cobit {
   color: var(--pillar-cobit);
   background-color: var(--pillar-cobit-bg);
   border-color: var(--pillar-cobit-border);
-  border-left-color: var(--pillar-cobit);
 }
 
 .badge-framework--lgpd {
   color: var(--pillar-lgpd);
   background-color: var(--pillar-lgpd-bg);
   border-color: var(--pillar-lgpd-border);
-  border-left-color: var(--pillar-lgpd);
 }
 
 .badge-criticidade {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.22rem 0.65rem;
+  padding: 0.2rem 0.65rem;
   border-radius: var(--radius-pill);
+  white-space: nowrap;
 }
 
 .badge-criticidade::before {
@@ -456,12 +573,862 @@ body {
   background-color: var(--crit-baixa-dot);
 }
 
-/* Rodapé minimalista */
+/* ==========================================================================
+   Aba 1: Simulador de Crise (Barra de Controle, Stepper, Workspace 65/35)
+   ========================================================================== */
+.warroom-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.warroom-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 1.1rem;
+}
+
+.control-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.control-field--grow {
+  flex: 1 1 360px;
+  min-width: 240px;
+}
+
+.control-field--porte {
+  flex: 0 1 320px;
+  min-width: 240px;
+}
+
+.control-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.control-select {
+  appearance: auto;
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.86rem;
+}
+
+/* Stepper horizontal de 5 etapas */
+.stepper-card {
+  padding: 1.1rem 1.5rem 0.85rem;
+}
+
+.stepper-list {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: relative;
+  gap: 0.5rem;
+}
+
+.stepper-item {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.stepper-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: calc(50% + 22px);
+  right: calc(-50% + 22px);
+  border-top: 2px dashed var(--border-strong);
+  z-index: 0;
+}
+
+.stepper-item.is-done:not(:last-child)::after {
+  border-top: 2px solid var(--accent-royal);
+}
+
+.stepper-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1rem 0.35rem 0.25rem;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  border-radius: var(--radius-md);
+}
+
+.stepper-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background-color: var(--bg-surface);
+  color: var(--text-muted);
+  border: 1.5px solid var(--border-strong);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.stepper-item.is-done .stepper-circle {
+  color: var(--success);
+  background-color: var(--success-bg);
+  border-color: var(--success);
+}
+
+.stepper-item.is-current .stepper-circle {
+  color: #ffffff;
+  background-color: var(--accent-royal);
+  border-color: var(--accent-royal);
+  box-shadow: 0 0 0 4px var(--accent-royal-soft);
+}
+
+.stepper-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.stepper-item.is-done .stepper-label {
+  color: var(--success);
+}
+
+.stepper-item.is-current .stepper-label {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.stepper-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.1;
+}
+
+.stepper-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.8rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.stepper-status-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Grid principal 2 colunas (~65% esquerda / ~35% direita) */
+.warroom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+
+.incident-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: 1.35rem 1.45rem;
+}
+
+.incident-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.incident-title {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.incident-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.incident-meta-text {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.incident-ext-link {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-royal);
+  text-decoration: none;
+}
+
+.incident-ext-link:hover {
+  text-decoration: underline;
+}
+
+.incident-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.section-heading {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.section-subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* 4 linhas alinhadas de frameworks */
+.framework-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.framework-row {
+  display: grid;
+  grid-template-columns: 122px minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.framework-row-label {
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.framework-row-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.framework-tag-btn {
+  appearance: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.framework-tag-btn:hover {
+  box-shadow: var(--shadow-sm);
+  filter: brightness(0.97);
+}
+
+.framework-tag-btn.is-selected {
+  box-shadow: 0 0 0 2px var(--accent-royal);
+}
+
+/* Card contextual ao clicar em uma tag */
+.tag-context-card {
+  margin-top: 0.25rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.tag-context-card[hidden] {
+  display: none;
+}
+
+.tag-context-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.tag-context-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tag-context-title {
+  font-size: 0.86rem;
+  color: var(--text-primary);
+}
+
+.tag-context-desc,
+.tag-context-action {
+  margin: 0.25rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* Bloco compacto: Ações da Etapa Atual */
+.stage-action-box {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-royal-soft);
+  border: 1px solid var(--pillar-nist-border);
+}
+
+.stage-action-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.25rem;
+}
+
+.stage-action-title {
+  font-size: 0.84rem;
+  color: var(--text-primary);
+}
+
+.stage-action-ref {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  color: var(--pillar-nist);
+}
+
+.stage-action-body {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+/* Checkboxes LGPD */
+.lgpd-section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.lgpd-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.2rem;
+}
+
+.lgpd-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.lgpd-checkbox {
+  width: 16px;
+  height: 16px;
+  margin-top: 0.2rem;
+  accent-color: var(--accent-royal);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.lgpd-check-ref {
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 0.79rem;
+}
+
+/* Rodapé do Card Principal */
+.incident-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.export-menu-wrap {
+  position: relative;
+}
+
+.export-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  min-width: 220px;
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 0.3rem;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+}
+
+.export-menu[hidden] {
+  display: none;
+}
+
+.export-menu-item {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.export-menu-item:hover,
+.export-menu-item:focus-visible {
+  background-color: var(--accent-royal-soft);
+  color: var(--accent-royal);
+}
+
+/* Coluna Direita (2 cards empilhados) */
+.warroom-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.side-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.side-card-subtitle {
+  margin: 0.15rem 0 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Termômetro Regulatório */
+.thermo-body {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.thermo-box {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.thermo-box--5b {
+  background-color: var(--pillar-lgpd-bg);
+  border-color: var(--pillar-lgpd-border);
+}
+
+.thermo-box--5a {
+  background-color: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.thermo-ramo-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.thermo-box--5b .thermo-ramo-title {
+  color: var(--pillar-lgpd);
+}
+
+.thermo-box--5a .thermo-ramo-title {
+  color: var(--success);
+}
+
+.thermo-ramo-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.thermo-deadline-pill {
+  align-self: flex-start;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+}
+
+.thermo-deadline-pill--5b {
+  color: var(--pillar-lgpd);
+  background-color: var(--bg-surface);
+  border-color: var(--pillar-lgpd-border);
+}
+
+.thermo-deadline-pill--5a {
+  color: var(--success);
+  background-color: var(--bg-surface);
+  border-color: var(--success-border);
+}
+
+.thermo-internal-note {
+  margin: 0.15rem 0 0;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.thermo-explanation {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* Card de Prévia DAG */
+.dag-preview-wrap {
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.5rem;
+  overflow: hidden;
+}
+
+.dag-preview-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+}
+
+.dag-expand-btn {
+  appearance: none;
+  width: 100%;
+  margin-top: 0.65rem;
+  padding: 0.45rem 0.6rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dag-expand-btn:hover {
+  background-color: var(--bg-surface-muted);
+  color: var(--accent-royal);
+}
+
+/* Estilos SVG compartilhados (prévia + modal) */
+.dag-edge,
+.dag-edge-curve {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+  opacity: 0.75;
+}
+
+.dag-arrow-head {
+  fill: var(--text-muted);
+}
+
+.dag-node-rect {
+  stroke-width: 1.5;
+  transition: stroke-width 0.12s ease;
+}
+
+.dag-preview-node--incidente .dag-node-rect,
+.dag-node--incidente .dag-node-rect {
+  fill: var(--node-incidente-bg);
+  stroke: var(--node-incidente-border);
+}
+
+.dag-preview-node--incidente .dag-node-text,
+.dag-node--incidente .dag-node-text {
+  fill: var(--node-incidente);
+}
+
+.dag-preview-node--mitre .dag-node-rect,
+.dag-node--mitre .dag-node-rect {
+  fill: var(--pillar-mitre-bg);
+  stroke: var(--pillar-mitre-border);
+}
+
+.dag-preview-node--mitre .dag-node-text,
+.dag-node--mitre .dag-node-text {
+  fill: var(--pillar-mitre);
+}
+
+.dag-preview-node--nist .dag-node-rect,
+.dag-node--nist .dag-node-rect {
+  fill: var(--pillar-nist-bg);
+  stroke: var(--pillar-nist-border);
+}
+
+.dag-preview-node--nist .dag-node-text,
+.dag-node--nist .dag-node-text {
+  fill: var(--pillar-nist);
+}
+
+.dag-preview-node--cobit .dag-node-rect,
+.dag-node--cobit .dag-node-rect {
+  fill: var(--pillar-cobit-bg);
+  stroke: var(--pillar-cobit-border);
+}
+
+.dag-preview-node--cobit .dag-node-text,
+.dag-node--cobit .dag-node-text {
+  fill: var(--pillar-cobit);
+}
+
+.dag-preview-node--lgpd .dag-node-rect,
+.dag-node--lgpd .dag-node-rect {
+  fill: var(--pillar-lgpd-bg);
+  stroke: var(--pillar-lgpd-border);
+}
+
+.dag-preview-node--lgpd .dag-node-text,
+.dag-node--lgpd .dag-node-text {
+  fill: var(--pillar-lgpd);
+}
+
+.dag-node-text {
+  font-family: var(--font-sans);
+  paint-order: stroke;
+  stroke: var(--bg-surface);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.dag-node-sub {
+  font-weight: 500;
+  opacity: 0.92;
+}
+
+.dag-col-label {
+  font-family: var(--font-sans);
+  fill: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   Modal "Explodir Nós — Grafo de Correlação (DAG)"
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 100;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.dag-modal {
+  width: min(1240px, 100%);
+  max-height: 92vh;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dag-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.dag-modal-title-wrap {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.dag-modal-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.dag-modal-subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.dag-zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dag-zoom-label {
+  min-width: 44px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.dag-close-btn {
+  margin-left: 0.35rem;
+  font-size: 1.25rem;
+}
+
+.dag-modal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  min-height: 360px;
+  overflow: hidden;
+}
+
+.dag-canvas-wrap {
+  background-color: var(--bg-surface-muted);
+  overflow: auto;
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dag-modal-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+}
+
+.dag-node {
+  cursor: pointer;
+}
+
+.dag-node:focus-visible .dag-node-rect,
+.dag-node.is-selected .dag-node-rect {
+  stroke-width: 3;
+  stroke: var(--accent-royal);
+}
+
+.dag-inspector {
+  border-left: 1px solid var(--border-subtle);
+  padding: 1rem 1.1rem;
+  overflow-y: auto;
+  background-color: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.dag-inspector-empty {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.dag-inspector-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.dag-inspector-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.dag-inspector-action {
+  margin-top: 0.35rem;
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.dag-inspector-action p {
+  margin: 0;
+}
+
+.dag-inspector-action-title {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Rodapé minimalista (3 colunas)
+   ========================================================================== */
 .site-footer {
   border-top: 1px solid var(--border-subtle);
   background-color: var(--bg-surface);
-  padding: 1rem 0;
-  font-size: 0.82rem;
+  padding: 0.85rem 0;
+  font-size: 0.78rem;
   color: var(--text-muted);
 }
 
@@ -469,11 +1436,104 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.9rem;
   flex-wrap: wrap;
 }
 
-/* Impressão */
+.footer-audit {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.footer-link-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0.1rem 0.2rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.footer-link-btn:hover {
+  color: var(--accent-royal);
+  text-decoration: underline;
+}
+
+.footer-sep {
+  color: var(--border-strong);
+}
+
+.footer-brand {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Responsividade (< 1024px empilha colunas e adapta Stepper/Modal)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .warroom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dag-modal-body {
+    grid-template-columns: 1fr;
+  }
+
+  .dag-inspector {
+    border-left: 0;
+    border-top: 1px solid var(--border-subtle);
+    max-height: 240px;
+  }
+}
+
+@media (max-width: 720px) {
+  .framework-row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .stepper-list {
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+  }
+
+  .stepper-item {
+    min-width: 96px;
+  }
+
+  .header-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tab-nav {
+    width: 100%;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ==========================================================================
+   Folha de Impressão (Ata Executiva PDF)
+   ========================================================================== */
+.print-only {
+  display: none;
+}
+
 @media print {
   :root,
   [data-theme="dark"] {
@@ -487,29 +1547,77 @@ body {
     --border-strong: #64748b;
   }
 
+  html,
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .site-header,
+  .site-main,
+  .site-footer,
+  .modal-backdrop,
   .theme-toggle,
   .tab-nav {
     display: none;
   }
 
-  .site-main {
-    min-height: auto;
-    padding: 0.5rem 0;
-  }
-
-  .tab-panel[hidden] {
+  .print-only {
     display: block;
-    margin-bottom: 1.5rem;
+    padding: 0.5rem 0.75rem;
+    color: #000000;
+    background: #ffffff;
   }
 
-  .card {
-    box-shadow: none;
+  .print-ata-header {
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .print-ata-kicker {
+    margin: 0 0 0.2rem;
+    font-size: 0.8rem;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .print-ata-title {
+    margin: 0 0 0.35rem;
+    font-size: 1.35rem;
+    color: #000000;
+  }
+
+  .print-ata-meta {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #334155;
+  }
+
+  .print-ata-section {
+    margin-bottom: 1rem;
     break-inside: avoid;
   }
 
-  .badge-framework,
-  .badge-criticidade {
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
+  .print-ata-section h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 0.2rem;
+  }
+
+  .print-ata-section p,
+  .print-ata-section li {
+    font-size: 0.88rem;
+    margin: 0.25rem 0;
+  }
+
+  .print-ata-footer {
+    margin-top: 1.25rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid #94a3b8;
+    font-size: 0.78rem;
+    color: #334155;
   }
 }
