@@ -55,3 +55,14 @@ Histórias priorizadas por **MoSCoW** e **Risco x Esforço** para orientar a evo
 | Allowlist de rotas | Validação estrita de `modo` (`tabletop\|quiz\|pareamento`) e `escopo` (`caso\|geral`) em `site/src/core/state.js` | Concluído |
 | Governança normativa | Nota de vigência atualizada no drawer **Metodologia GRC** (NIST CSF 2.0, LGPD/Res. 15/2024, MITRE v20.2, COBIT 2019 até 31/12/2027 e transição para COBIT 7) | Concluído |
 | Testes automatizados | `tests/games-engine.test.js` cobrindo geração dinâmica de Quiz, Pareamento e allowlist de `state.js` | Concluído |
+
+---
+
+## Entregas Realizadas — Release v2.2 (`Dezembro/2026`)
+
+| Item | Entrega | Status |
+| --- | --- | --- |
+| `integration-payload.js` | Motor puro compartilhado (browser Dry-Run + Cloudflare Function) com trava de maturidade (`etapaAtual === 5`), recálculo obrigatório via `lgpd-engine.js`, validação contra glossário de `correlation.js`, assinatura determinística SHA-256 (`ata-<12hex>`), payload Jira Cloud REST v3 (ADF v1 + `duedate` em dias úteis) e plano Miro REST v2 (Frame + DAG + Termômetro + Connectors) | Concluído |
+| `functions/api/export-ata.js` | Cloudflare Pages Function na mesma origem (`POST /api/export-ata`, preservando `connect-src 'self'` em `site/_headers`) com anti-CSRF (`Origin`), auth em tempo constante (`X-Operator-Token` SHA-256), limite 32 KB, proteção JQL Injection/SSRF e idempotência Jira/Miro | Concluído |
+| `export-sync.js` & `warroom.js` | Botão `Sincronizar (Jira / Miro)` com trava acessível antes da Etapa 5 (atalho direto para Etapa 5) e modal acessível com resumo travado, pré-visualização Dry-Run offline (`Copiar JSON`), envio autenticado com token efêmero apenas em memória e retorno sanitizado em `aria-live="polite"` | Concluído |
+| Documentação & Testes | Guia `docs/INTEGRACAO-JIRA-MIRO.md` (7 secrets, escopos mínimos e 5 portões de integridade) e suíte `tests/integration-payload.test.js` | Concluído |

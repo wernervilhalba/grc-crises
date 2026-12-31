@@ -24,6 +24,7 @@ import {
 import { DEFAULT_ETAPA, DEFAULT_PORTE } from '../core/state.js';
 import { criarLinkExternoSeguro } from '../core/sanitize.js';
 import { criarModalDAG, renderizarPreviewDAG } from './node-graph.js';
+import { criarModalSync } from './export-sync.js';
 
 const FALLBACK_CODIGOS_VETOR = Object.freeze({
   ransomware: {
@@ -418,6 +419,7 @@ export function montarSimulador({
   const casosMap = new Map(casos.map((c) => [c.id, c]));
   const cenariosMap = new Map(cenariosNormalizados.map((c) => [c.id, c]));
   const modalDAG = criarModalDAG();
+  const modalSync = criarModalSync();
 
   // Estado inicial validado a partir da URL/store
   const routeParams = store.getState().routeParams || {};
@@ -792,9 +794,47 @@ export function montarSimulador({
   exportWrap.appendChild(btnExport);
   exportWrap.appendChild(exportMenu);
 
+  const footerActions = document.createElement('div');
+  footerActions.className = 'incident-footer-actions';
+
+  const btnSync = document.createElement('button');
+  btnSync.type = 'button';
+  btnSync.className = 'btn btn-secondary btn-sync-ata';
+  btnSync.textContent = 'Sincronizar (Jira / Miro)';
+  btnSync.setAttribute('aria-describedby', 'sync-maturity-hint');
+
+  const syncHintSr = document.createElement('span');
+  syncHintSr.id = 'sync-maturity-hint';
+  syncHintSr.className = 'sr-only';
+  syncHintSr.textContent = 'Trava de maturidade: conclua a simulação até a Etapa 5 (Decisão ANPD) para habilitar a sincronização com Jira Cloud e Miro.';
+
+  footerActions.appendChild(btnSync);
+  footerActions.appendChild(syncHintSr);
+  footerActions.appendChild(exportWrap);
+
   cardFooter.appendChild(btnExplodir);
-  cardFooter.appendChild(exportWrap);
+  cardFooter.appendChild(footerActions);
   mainCard.appendChild(cardFooter);
+
+  // Mensagem acessível da trava de maturidade (exibida ao tentar sincronizar antes da Etapa 5)
+  const syncGateNotice = document.createElement('div');
+  syncGateNotice.className = 'sync-gate-notice';
+  syncGateNotice.setAttribute('role', 'status');
+  syncGateNotice.setAttribute('aria-live', 'polite');
+  syncGateNotice.hidden = true;
+
+  const syncGateText = document.createElement('p');
+  syncGateText.className = 'sync-gate-text';
+  syncGateText.textContent = 'Trava de maturidade ativa: a sincronização com Jira Cloud e Miro exige concluir o roteiro até a Etapa 5 (Decisão ANPD) para consolidar o enquadramento regulatório.';
+
+  const btnIrEtapa5 = document.createElement('button');
+  btnIrEtapa5.type = 'button';
+  btnIrEtapa5.className = 'btn btn-secondary btn-sm sync-gate-btn';
+  btnIrEtapa5.textContent = 'Ir para Etapa 5 (Decisão ANPD) →';
+
+  syncGateNotice.appendChild(syncGateText);
+  syncGateNotice.appendChild(btnIrEtapa5);
+  mainCard.appendChild(syncGateNotice);
 
   // Coluna Direita: 2 Cards Empilhados
   const sideCol = document.createElement('div');
@@ -854,6 +894,27 @@ export function montarSimulador({
     btnExport.setAttribute('aria-expanded', 'false');
   }
 
+  function atualizarBotaoSync() {
+    const liberado = etapaAtual === 5;
+    btnSync.classList.toggle('is-maturity-locked', !liberado);
+    if (liberado) {
+      btnSync.removeAttribute('aria-disabled');
+      btnSync.setAttribute(
+        'title',
+        'Sincronizar Ata validada com Jira Cloud e/ou Miro (inclui pré-visualização Dry-Run).'
+      );
+      syncHintSr.textContent = 'Etapa 5 concluída: sincronização com Jira Cloud e Miro liberada.';
+      syncGateNotice.hidden = true;
+    } else {
+      btnSync.setAttribute('aria-disabled', 'true');
+      btnSync.setAttribute(
+        'title',
+        'Trava de maturidade: conclua até a Etapa 5 (Decisão ANPD) para sincronizar com Jira ou Miro.'
+      );
+      syncHintSr.textContent = 'Trava de maturidade: conclua a simulação até a Etapa 5 (Decisão ANPD) para habilitar a sincronização com Jira Cloud e Miro.';
+    }
+  }
+
   function abrirModalDag(triggerEl) {
     const contexto = calcularContextoAtual();
     if (!contexto) {
@@ -861,6 +922,21 @@ export function montarSimulador({
     }
     fecharMenuExport();
     modalDAG.abrir(contexto, triggerEl);
+  }
+
+  function abrirModalSync(triggerEl) {
+    fecharMenuExport();
+    if (etapaAtual !== 5) {
+      syncGateNotice.hidden = false;
+      btnIrEtapa5.focus();
+      return;
+    }
+    const contexto = calcularContextoAtual();
+    if (!contexto) {
+      return;
+    }
+    syncGateNotice.hidden = true;
+    modalSync.abrir(contexto, triggerEl);
   }
 
   function renderizarStepper() {
@@ -923,6 +999,7 @@ export function montarSimulador({
     btnPrev.disabled = etapaAtual <= 1;
     btnNext.disabled = etapaAtual >= 5;
     stepStatus.textContent = `Etapa ${etapaAtual} de 5`;
+    atualizarBotaoSync();
   }
 
   function renderizarTagContexto(correlacao) {
@@ -1236,6 +1313,16 @@ export function montarSimulador({
 
   btnExplodir.addEventListener('click', () => abrirModalDag(btnExplodir));
   btnExpandDag.addEventListener('click', () => abrirModalDag(btnExpandDag));
+  btnSync.addEventListener('click', () => abrirModalSync(btnSync));
+  btnIrEtapa5.addEventListener('click', () => {
+    etapaAtual = 5;
+    syncGateNotice.hidden = true;
+    renderizarStepper();
+    renderizarAcaoEtapa();
+    atualizarImpressao();
+    sincronizarUrl();
+    btnSync.focus();
+  });
 
   btnExport.addEventListener('click', (event) => {
     event.stopPropagation();

@@ -984,6 +984,293 @@ body.modal-open {
   border-top: 1px solid var(--border-subtle);
 }
 
+.incident-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.btn-sync-ata.is-maturity-locked {
+  opacity: 0.72;
+  border-style: dashed;
+}
+
+.sync-gate-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-md);
+  background-color: var(--crit-media-bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+}
+
+.sync-gate-notice[hidden] {
+  display: none;
+}
+
+.sync-gate-text {
+  margin: 0;
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  flex: 1 1 280px;
+}
+
+.sync-gate-btn {
+  flex-shrink: 0;
+}
+
+/* Modal de Sincronização Jira Cloud / Miro */
+.sync-modal {
+  width: min(760px, 100%);
+  max-height: 90vh;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sync-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sync-modal-title-wrap {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.sync-modal-title {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.sync-modal-subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+}
+
+.sync-close-btn {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.sync-modal-body {
+  padding: 1.1rem 1.25rem 1.35rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sync-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.sync-section-title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.sync-summary-card,
+.sync-prod-card {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.sync-summary-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sync-summary-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: baseline;
+  font-size: 0.82rem;
+}
+
+.sync-summary-key {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.sync-summary-val {
+  margin: 0;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.sync-summary-val.is-mono {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--pillar-lgpd);
+}
+
+.sync-dest-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+}
+
+.sync-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.sync-dryrun-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.sync-copy-notice {
+  font-size: 0.78rem;
+  color: var(--success);
+  font-weight: 600;
+}
+
+.sync-dryrun-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sync-dryrun-panel[hidden] {
+  display: none;
+}
+
+.sync-helper-text {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.sync-code-pre {
+  margin: 0;
+  padding: 0.8rem 0.9rem;
+  max-height: 280px;
+  overflow: auto;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.sync-code-block {
+  font-family: inherit;
+  white-space: pre;
+}
+
+.sync-prod-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sync-token-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.sync-token-input {
+  flex: 1 1 260px;
+}
+
+.sync-result-box {
+  margin-top: 0.4rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+}
+
+.sync-result-box[hidden] {
+  display: none;
+}
+
+.sync-result-box--sucesso {
+  background-color: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.sync-result-box--aviso {
+  background-color: var(--crit-media-bg);
+  border-color: var(--border-strong);
+}
+
+.sync-result-box--erro {
+  background-color: var(--crit-critica-bg);
+  border-color: var(--node-incidente-border);
+}
+
+.sync-result-title {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.sync-result-line {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.sync-result-links {
+  margin: 0.2rem 0 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sync-result-link-item {
+  color: var(--text-primary);
+}
+
+@media (max-width: 640px) {
+  .sync-summary-row {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
+
 .export-menu-wrap {
   position: relative;
 }
