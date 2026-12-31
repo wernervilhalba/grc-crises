@@ -2380,6 +2380,476 @@ body.modal-open {
 }
 
 /* ==========================================================================
+   v2.1 — Hub da Aba 2: Seletor de Modos, Quiz Situacional e Pareamento
+   Respeita tokens claros e [data-theme="dark"] ("SOC Calmo") + cores por pilar
+   ========================================================================== */
+.tabletop-mode-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.tabletop-mode-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.tabletop-mode-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-surface);
+}
+
+.tabletop-mode-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.tabletop-mode-btn.is-active {
+  background: var(--bg-surface);
+  color: var(--accent-primary);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.hub-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hub-panel[hidden] {
+  display: none;
+}
+
+.games-scope-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.games-scope-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.games-scope-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.games-scope-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.games-scope-btn:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  color: var(--text-primary);
+}
+
+.games-scope-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.games-scope-btn.is-active {
+  background: var(--accent-primary-soft);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.games-scope-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* --- Quiz Situacional --- */
+.quiz-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.quiz-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.quiz-progress {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.quiz-question {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.quiz-options {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.quiz-option-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.94rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.quiz-option-btn:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  background: var(--bg-surface-muted);
+}
+
+.quiz-option-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.quiz-option-btn:disabled {
+  cursor: default;
+}
+
+.quiz-option-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.quiz-option-text {
+  flex: 1;
+}
+
+.quiz-option-mark {
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.quiz-option-btn.is-correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+
+.quiz-option-btn.is-correct .quiz-option-letter {
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--text-inverse);
+}
+
+.quiz-option-btn.is-correct .quiz-option-mark {
+  color: var(--success);
+}
+
+.quiz-option-btn.is-incorrect {
+  border-color: var(--crit-critica-dot);
+  background: var(--crit-critica-bg);
+}
+
+.quiz-option-btn.is-incorrect .quiz-option-letter {
+  background: var(--crit-critica-dot);
+  border-color: var(--crit-critica-dot);
+  color: var(--text-inverse);
+}
+
+.quiz-option-btn.is-incorrect .quiz-option-mark {
+  color: var(--crit-critica);
+}
+
+.quiz-feedback-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.quiz-feedback {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.quiz-feedback.is-ok {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.quiz-feedback.is-err {
+  background: var(--crit-critica-bg);
+  border-color: var(--crit-critica-dot);
+}
+
+.quiz-feedback-title {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--text-primary);
+}
+
+.quiz-feedback-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.quiz-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.quiz-summary-card,
+.pair-summary-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+
+.quiz-summary-score {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.quiz-summary-record,
+.pair-summary-stats {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.quiz-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+/* --- Pareamento de Frameworks --- */
+.pair-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+}
+
+.pair-difficulty-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pair-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.pair-metric-item strong {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+.pair-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.pair-grid--8 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.pair-grid--10 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.pair-card {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 118px;
+  padding: 0.8rem 0.75rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-muted);
+  color: var(--text-muted);
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair-card:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.pair-card:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.pair-card-mark {
+  opacity: 0.65;
+}
+
+.pair-card-back-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.pair-card.is-flipped {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-width: 1.5px;
+}
+
+.pair-card--mitre.is-flipped {
+  border-color: var(--pillar-mitre-border);
+  background: var(--pillar-mitre-bg);
+}
+
+.pair-card--nist.is-flipped {
+  border-color: var(--pillar-nist-border);
+  background: var(--pillar-nist-bg);
+}
+
+.pair-card--cobit.is-flipped {
+  border-color: var(--pillar-cobit-border);
+  background: var(--pillar-cobit-bg);
+}
+
+.pair-card--lgpd.is-flipped {
+  border-color: var(--pillar-lgpd-border);
+  background: var(--pillar-lgpd-bg);
+}
+
+.pair-card.is-matched {
+  cursor: default;
+  opacity: 0.9;
+  box-shadow: inset 0 0 0 1px var(--success-border);
+}
+
+.pair-card-pill {
+  font-size: 0.7rem;
+}
+
+.pair-card-code {
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.pair-card-def {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 900px) {
+  .pair-grid,
+  .pair-grid--8,
+  .pair-grid--10 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .pair-grid,
+  .pair-grid--8,
+  .pair-grid--10 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pair-card {
+    min-height: 102px;
+    padding: 0.65rem 0.55rem;
+  }
+  .tabletop-mode-bar {
+    width: 100%;
+  }
+  .tabletop-mode-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.84rem;
+  }
+}
+
+/* ==========================================================================
    Folha de Impressão (Ata Executiva PDF)
    ========================================================================== */
 .print-only {

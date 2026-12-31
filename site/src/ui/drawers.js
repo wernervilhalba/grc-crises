@@ -288,6 +288,32 @@ function renderizarMetodologia(body) {
   }
   secSev.appendChild(ulSev);
   body.appendChild(secSev);
+
+  const secVigencia = criarSecao(`Vigência e Curadoria Normativa (Data-base: ${DATA_BASE_NORMATIVA})`);
+  const dlVig = document.createElement('dl');
+  dlVig.className = 'drawer-kv-list';
+  dlVig.appendChild(criarLinhaKV('NIST CSF 2.0', 'Versão vigente.'));
+  dlVig.appendChild(
+    criarLinhaKV(
+      'LGPD / Res. CD/ANPD nº 15/2024',
+      `Vigente (${PRAZO_REGRA_GERAL_DIAS_UTEIS} dias úteis regra geral; ${PRAZO_EPP_DIAS_UTEIS} dias úteis EPP).`
+    )
+  );
+  dlVig.appendChild(criarLinhaKV('MITRE ATT&CK', 'Recorte curado compatível com v20.2.'));
+  dlVig.appendChild(
+    criarLinhaKV(
+      'COBIT 2019',
+      'Vigente até 31/12/2027 (com nota de transição para o COBIT 7 lançado pela ISACA em nov/2026).'
+    )
+  );
+  dlVig.appendChild(
+    criarLinhaKV(
+      'Modelo de atualização',
+      'Curadoria humana versionada via Git, sem chamadas externas em runtime (preservando CSP restritiva e auditabilidade).'
+    )
+  );
+  secVigencia.appendChild(dlVig);
+  body.appendChild(secVigencia);
 }
 
 function renderizarPRD(body) {

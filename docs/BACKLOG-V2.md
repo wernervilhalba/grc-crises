@@ -42,3 +42,16 @@ Histórias priorizadas por **MoSCoW** e **Risco x Esforço** para orientar a evo
 - **Dado** que uma organização regulada exige valor probatório forte com carimbo de tempo independente,
 - **Quando** o acervo for publicado em ambiente corporativo dedicado,
 - **Então** o hash raiz (último bloco de `audit_log.json`) deve ser assinado por serviço externo de KMS/HSM e carimbado via autoridade TSA (RFC 3161) com retenção WORM.
+
+---
+
+## Entregas Realizadas — Release v2.1 (`Dezembro/2026`)
+
+| Item | Entrega | Status |
+| --- | --- | --- |
+| Hub da Aba 2 | Seletor segmentado acessível alternando entre **Cenário Tabletop**, **Quiz Situacional** e **Pareamento de Frameworks**, mantendo o cabeçalho principal em 3 abas | Concluído |
+| `games-engine.js` | Motor puro dinâmico (com PRNG opcional) reutilizando `lgpd-engine.js` e `correlation.js` para gerar Quiz (A–D) e baralho de Pareamento (6, 8 ou 10 pares) nos escopos `caso` e `geral` | Concluído |
+| `games.js` | Interface acessível (tema claro e "SOC Calmo"), barra de Escopo de Treinamento sincronizada ao caso ativo em `state.js`, feedback `aria-live="polite"` e recordes locais via `storage.js` | Concluído |
+| Allowlist de rotas | Validação estrita de `modo` (`tabletop\|quiz\|pareamento`) e `escopo` (`caso\|geral`) em `site/src/core/state.js` | Concluído |
+| Governança normativa | Nota de vigência atualizada no drawer **Metodologia GRC** (NIST CSF 2.0, LGPD/Res. 15/2024, MITRE v20.2, COBIT 2019 até 31/12/2027 e transição para COBIT 7) | Concluído |
+| Testes automatizados | `tests/games-engine.test.js` cobrindo geração dinâmica de Quiz, Pareamento e allowlist de `state.js` | Concluído |

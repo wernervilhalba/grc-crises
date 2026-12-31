@@ -7,6 +7,8 @@
 
 import { avaliarTabletop, gerarPistasGRC } from '../domain/tabletop-score.js';
 import { getJSON, setJSON } from '../core/storage.js';
+import { DEFAULT_ESCOPO, DEFAULT_MODO, VALID_ESCOPOS, VALID_MODOS } from '../core/state.js';
+import { montarPareamentoFrameworks, montarQuizSituacional } from './games.js';
 
 const PROGRESS_STORAGE_KEY = 'grc_crises_tabletop_progress';
 const TEMPO_MODO_CRISE_SEG = 180;
@@ -78,21 +80,198 @@ function criarBadgeStatus(status) {
   return span;
 }
 
-export function montarTabletop({ root, store, cenarios = [] }) {
+export function montarTabletop({ root, store, cenarios = [], casos = [] }) {
   if (!root) {
     return null;
   }
 
+  const casosArr = Array.isArray(casos) ? casos : [];
+  const routeInicial = store?.getState?.()?.routeParams || {};
+  let modoAtivo = VALID_MODOS.includes(routeInicial.modo) ? routeInicial.modo : DEFAULT_MODO;
+  let escopoAtivo = VALID_ESCOPOS.includes(routeInicial.escopo) ? routeInicial.escopo : DEFAULT_ESCOPO;
+  let ultimoCasoIdNotificado = store?.getState?.()?.activeCasoId || casosArr[0]?.id || null;
+
+  function obterCasoAtivo() {
+    const activeId = store?.getState?.()?.activeCasoId;
+    if (activeId) {
+      const encontrado = casosArr.find((c) => c.id === activeId);
+      if (encontrado) {
+        return encontrado;
+      }
+    }
+    return casosArr[0] || null;
+  }
+
+  function sincronizarRotaAba2() {
+    if (!store || store.getState().activeTab !== 'tabletop') {
+      return;
+    }
+    store.setState({
+      routeParams: {
+        modo: modoAtivo,
+        escopo: escopoAtivo,
+      },
+    });
+    store.syncToLocation();
+  }
+
+  function setEscopo(novoEscopo) {
+    escopoAtivo = VALID_ESCOPOS.includes(novoEscopo) ? novoEscopo : DEFAULT_ESCOPO;
+    sincronizarRotaAba2();
+  }
+
+  const MODOS_HUB = Object.freeze([
+    { id: 'tabletop', rotulo: 'Cenário Tabletop' },
+    { id: 'quiz', rotulo: 'Quiz Situacional' },
+    { id: 'pareamento', rotulo: 'Pareamento de Frameworks' },
+  ]);
+
+  const hubNav = document.createElement('div');
+  hubNav.className = 'tabletop-mode-bar';
+  hubNav.setAttribute('role', 'tablist');
+  hubNav.setAttribute('aria-label', 'Modos de treinamento');
+
+  const tabletopPane = document.createElement('div');
+  tabletopPane.id = 'hub-panel-tabletop';
+  tabletopPane.className = 'hub-panel';
+  tabletopPane.setAttribute('role', 'tabpanel');
+  tabletopPane.setAttribute('aria-labelledby', 'hub-tab-tabletop');
+
+  const quizPane = document.createElement('div');
+  quizPane.id = 'hub-panel-quiz';
+  quizPane.className = 'hub-panel';
+  quizPane.setAttribute('role', 'tabpanel');
+  quizPane.setAttribute('aria-labelledby', 'hub-tab-quiz');
+
+  const pareamentoPane = document.createElement('div');
+  pareamentoPane.id = 'hub-panel-pareamento';
+  pareamentoPane.className = 'hub-panel';
+  pareamentoPane.setAttribute('role', 'tabpanel');
+  pareamentoPane.setAttribute('aria-labelledby', 'hub-tab-pareamento');
+
+  const modeButtons = [];
+
+  function atualizarAbasModo() {
+    for (const btn of modeButtons) {
+      const ativo = btn.getAttribute('data-mode') === modoAtivo;
+      btn.classList.toggle('is-active', ativo);
+      btn.setAttribute('aria-selected', ativo ? 'true' : 'false');
+      btn.setAttribute('tabindex', ativo ? '0' : '-1');
+    }
+    tabletopPane.hidden = modoAtivo !== 'tabletop';
+    quizPane.hidden = modoAtivo !== 'quiz';
+    pareamentoPane.hidden = modoAtivo !== 'pareamento';
+  }
+
+  function ativarModo(novoModo, { sync = true } = {}) {
+    const seguro = VALID_MODOS.includes(novoModo) ? novoModo : DEFAULT_MODO;
+    modoAtivo = seguro;
+    atualizarAbasModo();
+    if (sync) {
+      sincronizarRotaAba2();
+    }
+  }
+
+  for (const modo of MODOS_HUB) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = `hub-tab-${modo.id}`;
+    btn.className = 'tabletop-mode-btn';
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('data-mode', modo.id);
+    btn.setAttribute('aria-controls', `hub-panel-${modo.id}`);
+    btn.textContent = modo.rotulo;
+
+    btn.addEventListener('click', () => {
+      if (modo.id !== modoAtivo) {
+        ativarModo(modo.id);
+      }
+    });
+
+    btn.addEventListener('keydown', (event) => {
+      const idx = VALID_MODOS.indexOf(modo.id);
+      if (idx === -1) {
+        return;
+      }
+      let nextIdx = -1;
+      if (event.key === 'ArrowRight') {
+        nextIdx = (idx + 1) % VALID_MODOS.length;
+      } else if (event.key === 'ArrowLeft') {
+        nextIdx = (idx - 1 + VALID_MODOS.length) % VALID_MODOS.length;
+      }
+      if (nextIdx !== -1) {
+        event.preventDefault();
+        const nextId = VALID_MODOS[nextIdx];
+        ativarModo(nextId);
+        const nextBtn = modeButtons.find((b) => b.getAttribute('data-mode') === nextId);
+        if (nextBtn) {
+          nextBtn.focus();
+        }
+      }
+    });
+
+    modeButtons.push(btn);
+    hubNav.appendChild(btn);
+  }
+
+  root.replaceChildren(hubNav, tabletopPane, quizPane, pareamentoPane);
+
+  const quizCtrl = montarQuizSituacional({
+    container: quizPane,
+    store,
+    casos: casosArr,
+    getCasoAtivo: obterCasoAtivo,
+    getEscopo: () => escopoAtivo,
+    setEscopo,
+  });
+
+  const pareamentoCtrl = montarPareamentoFrameworks({
+    container: pareamentoPane,
+    getCasoAtivo: obterCasoAtivo,
+    getEscopo: () => escopoAtivo,
+    setEscopo,
+  });
+
+  quizCtrl.renderizar();
+  pareamentoCtrl.renderizar();
+  atualizarAbasModo();
+
+  const unsubscribeStore = store?.subscribe?.((snapshot) => {
+    const novoCasoId = snapshot?.activeCasoId || casosArr[0]?.id || null;
+    if (novoCasoId !== ultimoCasoIdNotificado) {
+      ultimoCasoIdNotificado = novoCasoId;
+      quizCtrl.aoAtualizarCasoAtivo();
+      pareamentoCtrl.aoAtualizarCasoAtivo();
+    }
+  });
+
   if (!Array.isArray(cenarios) || cenarios.length === 0) {
-    root.replaceChildren();
+    tabletopPane.replaceChildren();
     const empty = document.createElement('article');
     empty.className = 'card';
     const p = document.createElement('p');
     p.className = 'card-body';
     p.textContent = 'Nenhum cenário Tabletop disponível em site/data/warroom_cenarios.json.';
     empty.appendChild(p);
-    root.appendChild(empty);
-    return null;
+    tabletopPane.appendChild(empty);
+    return {
+      atualizarEstadoDaRota(params = {}) {
+        if (params.modo && VALID_MODOS.includes(params.modo) && params.modo !== modoAtivo) {
+          ativarModo(params.modo, { sync: false });
+        }
+        if (params.escopo && VALID_ESCOPOS.includes(params.escopo) && params.escopo !== escopoAtivo) {
+          escopoAtivo = params.escopo;
+          quizCtrl.reiniciar();
+          pareamentoCtrl.reiniciar();
+        }
+      },
+      destroy() {
+        pareamentoCtrl.destroy();
+        if (unsubscribeStore) {
+          unsubscribeStore();
+        }
+      },
+    };
   }
 
   let progresso = carregarProgresso();
@@ -703,18 +882,18 @@ export function montarTabletop({ root, store, cenarios = [] }) {
   }
 
   function renderizar() {
-    root.replaceChildren();
-    root.appendChild(renderizarSeletorCenarios());
-    root.appendChild(renderizarBarraControles());
+    tabletopPane.replaceChildren();
+    tabletopPane.appendChild(renderizarSeletorCenarios());
+    tabletopPane.appendChild(renderizarBarraControles());
     const hints = renderizarPistas();
     if (hints) {
-      root.appendChild(hints);
+      tabletopPane.appendChild(hints);
     }
     const result = renderizarResultado();
     if (result) {
-      root.appendChild(result);
+      tabletopPane.appendChild(result);
     }
-    root.appendChild(renderizarAreaAlocacao());
+    tabletopPane.appendChild(renderizarAreaAlocacao());
   }
 
   renderizar();
@@ -727,8 +906,22 @@ export function montarTabletop({ root, store, cenarios = [] }) {
         reiniciarCenario(encontrado);
       }
     },
+    atualizarEstadoDaRota(params = {}) {
+      if (params.modo && VALID_MODOS.includes(params.modo) && params.modo !== modoAtivo) {
+        ativarModo(params.modo, { sync: false });
+      }
+      if (params.escopo && VALID_ESCOPOS.includes(params.escopo) && params.escopo !== escopoAtivo) {
+        escopoAtivo = params.escopo;
+        quizCtrl.reiniciar();
+        pareamentoCtrl.reiniciar();
+      }
+    },
     destroy() {
       pararTimer();
+      pareamentoCtrl.destroy();
+      if (unsubscribeStore) {
+        unsubscribeStore();
+      }
     },
   };
 }

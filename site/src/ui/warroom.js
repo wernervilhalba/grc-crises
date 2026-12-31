@@ -490,14 +490,18 @@ export function montarSimulador({
   }
 
   function sincronizarUrl() {
-    if (store.getState().activeTab !== 'simulador') {
-      return;
-    }
     const item = obterItemAtual();
     if (!item) {
       return;
     }
+    if (origem === 'caso' && store.getState().activeCasoId !== item.id) {
+      store.setState({ activeCasoId: item.id });
+    }
+    if (store.getState().activeTab !== 'simulador') {
+      return;
+    }
     store.setState({
+      activeCasoId: origem === 'caso' ? item.id : store.getState().activeCasoId,
       routeParams: {
         origem,
         id: item.id,
@@ -506,6 +510,13 @@ export function montarSimulador({
       },
     });
     store.syncToLocation();
+  }
+
+  // Publica o caso inicial no store para que a Aba 2 (Quiz/Pareamento) reflita o caso ativo
+  if (origem === 'caso' && itemId && casosMap.has(itemId)) {
+    store.setState({ activeCasoId: itemId });
+  } else if (casos.length > 0 && !store.getState().activeCasoId) {
+    store.setState({ activeCasoId: casos[0].id });
   }
 
   // Estrutura fixa do Simulador (preserva foco/acessibilidade ao atualizar partes dinâmicas)
@@ -1284,6 +1295,9 @@ export function montarSimulador({
     atualizarEstadoDaRota(params = {}) {
       let mudou = false;
       if (params.origem === 'caso' && params.id && casosMap.has(params.id)) {
+        if (store.getState().activeCasoId !== params.id) {
+          store.setState({ activeCasoId: params.id });
+        }
         if (origem !== 'caso' || itemId !== params.id) {
           origem = 'caso';
           itemId = params.id;

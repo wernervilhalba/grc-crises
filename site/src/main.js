@@ -150,10 +150,11 @@ async function carregarDadosEMontar(store, drawersCtrl) {
       },
     });
 
-    montarTabletop({
+    const tabletopCtrl = montarTabletop({
       root: tabletopRoot,
       store,
       cenarios: cenariosArr,
+      casos: casosArr,
     });
 
     montarAcervo({
@@ -164,7 +165,7 @@ async function carregarDadosEMontar(store, drawersCtrl) {
       modalDAG,
     });
 
-    return simuladorCtrl;
+    return { simuladorCtrl, tabletopCtrl };
   } catch {
     if (footerAudit) {
       footerAudit.textContent = 'Auditoria SHA-256 • Sirva via HTTP local para carregar a base.';
@@ -193,6 +194,7 @@ function inicializar() {
   const store = createStore({ theme: temaInicial });
   const drawersCtrl = criarDrawersController();
   let simuladorCtrl = null;
+  let tabletopCtrl = null;
 
   aplicarTema(temaInicial, toggleButton, toggleLabel);
   store.syncFromLocation();
@@ -203,6 +205,9 @@ function inicializar() {
     renderizarAbaAtiva(snapshot.activeTab, tabButtons, tabPanels);
     if (simuladorCtrl && snapshot.activeTab === 'simulador') {
       simuladorCtrl.atualizarEstadoDaRota(snapshot.routeParams);
+    }
+    if (tabletopCtrl && snapshot.activeTab === 'tabletop') {
+      tabletopCtrl.atualizarEstadoDaRota(snapshot.routeParams);
     }
   });
 
@@ -252,8 +257,11 @@ function inicializar() {
     store.syncFromLocation();
   });
 
-  void carregarDadosEMontar(store, drawersCtrl).then((ctrl) => {
-    simuladorCtrl = ctrl;
+  void carregarDadosEMontar(store, drawersCtrl).then((ctrls) => {
+    if (ctrls) {
+      simuladorCtrl = ctrls.simuladorCtrl;
+      tabletopCtrl = ctrls.tabletopCtrl;
+    }
   });
 }
 

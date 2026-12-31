@@ -7,6 +7,12 @@
 export const VALID_TABS = Object.freeze(['simulador', 'tabletop', 'acervo']);
 export const DEFAULT_TAB = 'simulador';
 
+export const VALID_MODOS = Object.freeze(['tabletop', 'quiz', 'pareamento']);
+export const DEFAULT_MODO = 'tabletop';
+
+export const VALID_ESCOPOS = Object.freeze(['caso', 'geral']);
+export const DEFAULT_ESCOPO = 'caso';
+
 export const VALID_ORIGENS = Object.freeze(['caso', 'cenario']);
 export const VALID_PORTES = Object.freeze(['geral', 'epp']);
 export const VALID_ETAPAS = Object.freeze([1, 2, 3, 4, 5]);
@@ -84,6 +90,20 @@ export function validarParametrosRota(rawParams = {}, allowlists = {}) {
     }
   }
 
+  if (rawParams.modo !== undefined) {
+    const modoRaw = String(rawParams.modo).trim().toLowerCase();
+    if (VALID_MODOS.includes(modoRaw)) {
+      validados.modo = modoRaw;
+    }
+  }
+
+  if (rawParams.escopo !== undefined) {
+    const escopoRaw = String(rawParams.escopo).trim().toLowerCase();
+    if (VALID_ESCOPOS.includes(escopoRaw)) {
+      validados.escopo = escopoRaw;
+    }
+  }
+
   return validados;
 }
 
@@ -156,6 +176,7 @@ export function createStore(initialState = {}) {
   let state = {
     activeTab: DEFAULT_TAB,
     routeParams: {},
+    activeCasoId: null,
     theme: 'light',
     ...initialState,
   };
