@@ -11,7 +11,12 @@
   <body>
     <header class="site-header">
       <div class="container header-bar">
-        <div class="brand">
+        <a
+          id="brand-home-link"
+          class="brand brand-link"
+          href="#inicio"
+          aria-label="Observatório CTI &amp; GRC — Voltar para a tela inicial"
+        >
           <svg class="brand-mark" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
             <polygon points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
             <line x1="18" y1="3" x2="18" y2="18" stroke="currentColor" stroke-width="1.3" />
@@ -29,10 +34,10 @@
             <circle cx="5" cy="10.5" r="2.2" fill="currentColor" />
           </svg>
           <div>
-            <h1 class="brand-title">Observatório CTI &amp; GRC</h1>
-            <p class="brand-subtitle">Plataforma de Decisão e Simulação de Crises</p>
+            <span class="brand-title">Observatório CTI &amp; GRC</span>
+            <span class="brand-subtitle">Plataforma de Decisão e Simulação de Crises</span>
           </div>
-        </div>
+        </a>
 
         <nav class="tab-nav" role="tablist" aria-label="Módulos do Observatório">
           <button
@@ -40,7 +45,7 @@
             class="tab-button"
             type="button"
             role="tab"
-            aria-selected="true"
+            aria-selected="false"
             aria-controls="panel-simulador"
             data-tab="simulador"
           >
@@ -91,11 +96,21 @@
     <main class="site-main">
       <div class="container">
         <section
+          id="panel-inicio"
+          class="tab-panel"
+          aria-label="Tela inicial"
+          data-panel="inicio"
+        >
+          <div id="inicio-root"></div>
+        </section>
+
+        <section
           id="panel-simulador"
           class="tab-panel"
           role="tabpanel"
           aria-labelledby="tab-simulador"
           data-panel="simulador"
+          hidden
         >
           <div id="simulador-root" class="warroom-shell">
             <article class="card">
@@ -175,7 +190,7 @@
         </nav>
 
         <div class="footer-brand">
-          Observatório CTI &amp; GRC &bull; v2.2 &bull; Werner Vilhalba
+          Observatório CTI &amp; GRC &bull; v2.3 &bull; Werner Vilhalba
         </div>
       </div>
       <div id="drawer-notice" class="sr-only" aria-live="polite"></div>

@@ -997,7 +997,10 @@ export function montarSimulador({
     }
 
     btnPrev.disabled = etapaAtual <= 1;
-    btnNext.disabled = etapaAtual >= 5;
+    const hasNextStep = etapaAtual < 5;
+    btnNext.disabled = !hasNextStep;
+    btnNext.classList.toggle('btn-primary', hasNextStep);
+    btnNext.classList.toggle('btn-secondary', !hasNextStep);
     stepStatus.textContent = `Etapa ${etapaAtual} de 5`;
     atualizarBotaoSync();
   }
@@ -1086,7 +1089,8 @@ export function montarSimulador({
         const gloss = buscarGlossario(entry.codigo);
         const nomeCompleto = gloss?.nome || entry.nome || entry.codigo;
         const descricao = gloss?.descricao || entry.descricao || '';
-        const nomeCurto = nomeCompleto.length > 28 ? `${nomeCompleto.slice(0, 27)}…` : nomeCompleto;
+        const nomeCurto = gloss?.nomeCurto || entry.nomeCurto || nomeCompleto;
+        const labelCompleto = `${entry.codigo} — ${nomeCompleto}`;
 
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -1095,6 +1099,8 @@ export function montarSimulador({
           && tagSelecionada.codigo === entry.codigo;
         btn.className = `badge-framework badge-framework--${linha.chave} framework-tag-btn${isSelected ? ' is-selected' : ''}`;
         btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        btn.setAttribute('title', labelCompleto);
+        btn.setAttribute('aria-label', labelCompleto);
         btn.textContent = `${entry.codigo} — ${nomeCurto}`;
 
         btn.addEventListener('click', () => {

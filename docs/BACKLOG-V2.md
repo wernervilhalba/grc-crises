@@ -66,3 +66,15 @@ Histórias priorizadas por **MoSCoW** e **Risco x Esforço** para orientar a evo
 | `functions/api/export-ata.js` | Cloudflare Pages Function na mesma origem (`POST /api/export-ata`, preservando `connect-src 'self'` em `site/_headers`) com anti-CSRF (`Origin`), auth em tempo constante (`X-Operator-Token` SHA-256), limite 32 KB, proteção JQL Injection/SSRF e idempotência Jira/Miro | Concluído |
 | `export-sync.js` & `warroom.js` | Botão `Sincronizar (Jira / Miro)` com trava acessível antes da Etapa 5 (atalho direto para Etapa 5) e modal acessível com resumo travado, pré-visualização Dry-Run offline (`Copiar JSON`), envio autenticado com token efêmero apenas em memória e retorno sanitizado em `aria-live="polite"` | Concluído |
 | Documentação & Testes | Guia `docs/INTEGRACAO-JIRA-MIRO.md` (7 secrets, escopos mínimos e 5 portões de integridade) e suíte `tests/integration-payload.test.js` | Concluído |
+
+---
+
+## Entregas Realizadas — Release v2.3 (`Dezembro/2026`)
+
+| Item | Entrega | Status |
+| --- | --- | --- |
+| Roteamento `#inicio` | `'inicio'` incluído em `VALID_TABS` e definido como `DEFAULT_TAB` na raiz `/` em `site/src/core/state.js`; links diretos (`#simulador?...`, `#tabletop`, `#acervo`) preservados e logo no header atua como link acessível para `#inicio` | Concluído |
+| Tela Inicial (`home.js`) | Landing page executiva enxuta de dobra única com Hero, 2 CTAs (`Simular um Incidente` / `Testar Conhecimentos`), 3 cards horizontais clicáveis ("Por onde começar") e faixa de credibilidade + link para drawer `Metodologia GRC & Vigência` | Concluído |
+| Badges sem truncamento | `nomeCurto` em português adicionado a todos os códigos (MITRE, NIST, COBIT e LGPD) em `correlation.js`; `warroom.js` exibe `${codigo} — ${nomeCurto}` sem corte por reticências, com nome oficial completo em `title` e `aria-label` | Concluído |
+| Hierarquia na Aba 1 | Botão `Próxima Etapa →` destacado como ação primária (`btn-primary`) enquanto houver etapas seguintes | Concluído |
+| Testes automatizados | `tests/home-route.test.js` (allowlist e fallback de `#inicio`) e validação de integridade de `nomeCurto` em `tests/correlation.test.js` | Concluído |

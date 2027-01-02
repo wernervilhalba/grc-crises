@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
+  GLOSSARIO,
   buscarGlossario,
   correlacionarCaso,
   resumirCorrelacoes,
@@ -42,4 +43,27 @@ test('resumirCorrelacoes agrega totais consistentes', () => {
   assert.equal(resumo.totalCasos, casos.length);
   assert.ok(resumo.lgpdRelevantes > 0);
   assert.ok(Object.keys(resumo.porVetor).length >= 4);
+});
+
+test('todos os itens de GLOSSARIO possuem nomeCurto preenchido, conciso e sem reticências', () => {
+  const invalidos = [];
+  for (const [codigo, item] of Object.entries(GLOSSARIO)) {
+    const curto = item?.nomeCurto;
+    if (typeof curto !== 'string' || curto.trim().length === 0) {
+      invalidos.push(`${codigo}: vazio`);
+    } else if (curto.length > 32) {
+      invalidos.push(`${codigo}: muito longo (${curto.length} chars)`);
+    } else if (curto.includes('…') || curto.includes('...')) {
+      invalidos.push(`${codigo}: contém reticências`);
+    }
+  }
+  assert.deepEqual(invalidos, []);
+
+  // Verifica propagação de nomeCurto em correlacionarCaso
+  const correlacao = correlacionarCaso(casos[0]);
+  for (const pilar of ['mitre', 'nist', 'cobit', 'lgpd']) {
+    for (const entry of correlacao.pilares[pilar]) {
+      assert.ok(typeof entry.nomeCurto === 'string' && entry.nomeCurto.trim().length > 0);
+    }
+  }
 });

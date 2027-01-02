@@ -4,8 +4,8 @@
  * Compatível com navegador e Node.js (acessos a window protegidos).
  */
 
-export const VALID_TABS = Object.freeze(['simulador', 'tabletop', 'acervo']);
-export const DEFAULT_TAB = 'simulador';
+export const VALID_TABS = Object.freeze(['inicio', 'simulador', 'tabletop', 'acervo']);
+export const DEFAULT_TAB = 'inicio';
 
 export const VALID_MODOS = Object.freeze(['tabletop', 'quiz', 'pareamento']);
 export const DEFAULT_MODO = 'tabletop';

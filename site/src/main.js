@@ -5,10 +5,11 @@
  * Atualiza DOM exclusivamente por createElement / textContent / setAttribute / hidden.
  */
 
-import { createStore, VALID_TABS } from './core/state.js';
+import { createStore } from './core/state.js';
 import { getItem, setItem } from './core/storage.js';
 import { verificarCadeiaAudit } from './core/crypto.js';
 import { DATA_BASE_NORMATIVA } from './domain/lgpd-engine.js';
+import { montarHome } from './ui/home.js';
 import { montarSimulador } from './ui/warroom.js';
 import { montarTabletop } from './ui/tabletop.js';
 import { montarAcervo } from './ui/acervo.js';
@@ -16,6 +17,7 @@ import { criarDrawersController } from './ui/drawers.js';
 import { criarModalDAG } from './ui/node-graph.js';
 
 const THEME_STORAGE_KEY = 'grc_crises_theme';
+const HEADER_TABS = Object.freeze(['simulador', 'tabletop', 'acervo']);
 
 function resolverTemaInicial() {
   const salvo = getItem(THEME_STORAGE_KEY, null);
@@ -41,11 +43,12 @@ function aplicarTema(tema, toggleButton, toggleLabel) {
 }
 
 function renderizarAbaAtiva(activeTab, tabButtons, tabPanels) {
-  for (const button of tabButtons) {
+  const hasActiveHeaderTab = HEADER_TABS.includes(activeTab);
+  tabButtons.forEach((button, index) => {
     const isActive = button.getAttribute('data-tab') === activeTab;
     button.setAttribute('aria-selected', isActive ? 'true' : 'false');
-    button.setAttribute('tabindex', isActive ? '0' : '-1');
-  }
+    button.setAttribute('tabindex', isActive || (!hasActiveHeaderTab && index === 0) ? '0' : '-1');
+  });
   for (const panel of tabPanels) {
     const isActive = panel.getAttribute('data-panel') === activeTab;
     panel.hidden = !isActive;
@@ -187,14 +190,34 @@ async function carregarDadosEMontar(store, drawersCtrl) {
 function inicializar() {
   const toggleButton = document.getElementById('theme-toggle');
   const toggleLabel = document.getElementById('theme-toggle-label');
+  const brandHomeLink = document.getElementById('brand-home-link');
+  const homeRoot = document.getElementById('inicio-root');
   const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
-  const tabPanels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+  const tabPanels = Array.from(document.querySelectorAll('[data-panel]'));
 
   const temaInicial = resolverTemaInicial();
   const store = createStore({ theme: temaInicial });
   const drawersCtrl = criarDrawersController();
   let simuladorCtrl = null;
   let tabletopCtrl = null;
+
+  montarHome({
+    root: homeRoot,
+    store,
+    onOpenMetodologia: (trigger) => drawersCtrl.abrir('metodologia', trigger),
+  });
+
+  if (brandHomeLink) {
+    brandHomeLink.addEventListener('click', (event) => {
+      event.preventDefault();
+      store.setTab('inicio');
+      const heroTitle = document.getElementById('home-hero-title');
+      if (heroTitle) {
+        heroTitle.setAttribute('tabindex', '-1');
+        heroTitle.focus({ preventScroll: true });
+      }
+    });
+  }
 
   aplicarTema(temaInicial, toggleButton, toggleLabel);
   store.syncFromLocation();
@@ -229,21 +252,21 @@ function inicializar() {
 
     button.addEventListener('keydown', (event) => {
       const currentTab = button.getAttribute('data-tab');
-      const currentIndex = VALID_TABS.indexOf(currentTab);
+      const currentIndex = HEADER_TABS.indexOf(currentTab);
       if (currentIndex === -1) {
         return;
       }
 
       let targetIndex = -1;
       if (event.key === 'ArrowRight') {
-        targetIndex = (currentIndex + 1) % VALID_TABS.length;
+        targetIndex = (currentIndex + 1) % HEADER_TABS.length;
       } else if (event.key === 'ArrowLeft') {
-        targetIndex = (currentIndex - 1 + VALID_TABS.length) % VALID_TABS.length;
+        targetIndex = (currentIndex - 1 + HEADER_TABS.length) % HEADER_TABS.length;
       }
 
       if (targetIndex !== -1) {
         event.preventDefault();
-        const nextTab = VALID_TABS[targetIndex];
+        const nextTab = HEADER_TABS[targetIndex];
         store.setTab(nextTab);
         const nextBtn = tabButtons.find((b) => b.getAttribute('data-tab') === nextTab);
         if (nextBtn) {
